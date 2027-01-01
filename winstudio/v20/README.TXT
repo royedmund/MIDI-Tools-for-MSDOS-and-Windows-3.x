@@ -1,4 +1,4 @@
-MIDI STUDIO 2.0   /   WINDOWS 3.1x   /   FIRST WIN16 PREVIEW
+MIDI STUDIO 2.0.1 /   WINDOWS 3.1x   /   FIRST WIN16 PREVIEW
 =============================================================
 
 Quick start
@@ -8,9 +8,13 @@ beside WINSTUD.EXE. Start it from Windows File Manager. Leave DOS
 Studio installed in its own folder. No Win32s or DOS extender is needed.
 
 1. Choose MIDI Out and select the Windows Sound Blaster external MIDI
-   driver. If it is busy, close Cakewalk. MIDI Mapper uses your existing
+   driver. If busy, close other MIDI programs. MIDI Mapper uses your
    Windows mapping. Leave both ports disconnected to edit offline.
-2. Press L and open TAKE01.MID. Space plays or stops. Check the channel
+   A check mark and OUT ON mean the driver opened. T sends a test
+   without a song and reports the driver name, channel and key. If the
+   driver rejects a test, Studio displays its error. If the test is
+   silent, check the module receive channel and MIDI activity indicator.
+2. Press L and open TAKE01.MID. Space plays or stops. It plays CH16. Check the channel
    against the receiver. The file's channel is used even after a live
    instrument change. Press P for panic.
 3. Choose MIDI In for the Axiom. Click a channel or use Tab. Check Live

@@ -3,6 +3,8 @@
 #include "PORTS.H"
 HMIDIIN input;
 HMIDIOUT output;
+UINT outError;
+char outName[40]="Disconnected";
 static HMENU ins,outs;
 static int inChoice=INBASE,outChoice=OUTBASE;
 static HGLOBAL block;
@@ -24,7 +26,9 @@ void portMenus(HMENU im,HMENU om) {
         if(!midiOutGetDevCaps(i,&oc,sizeof(oc)))AppendMenu(om,MF_STRING,OUTBASE+2+i,oc.szPname);
 }
 int sendMidi(DWORD m) {
-    return output && midiOutShortMsg(output,m)==0;
+    if(!output)return 0;
+    outError=midiOutShortMsg(output,m);
+    return !outError;
 }
 void quiet(void) {
     int i;
@@ -60,14 +64,21 @@ int setInput(HWND w,int id) {
 }
 int setOutput(int id) {
     HMIDIOUT h;
+    MIDIOUTCAPS caps;
+    outError=0;
     if(output){
         quiet();midiOutReset(output);
-        if(!flushPacket()||midiOutClose(output))return 0;
+        if(!flushPacket()||(outError=midiOutClose(output))!=0)return 0;
         output=0;
     }
     CheckMenuItem(outs,outChoice,MF_UNCHECKED);
     outChoice=OUTBASE;
-    if(id!=OUTBASE && !midiOutOpen(&h,(UINT)(id-OUTBASE-2),0L,0L,0)){
+    lstrcpy(outName,"Disconnected");
+    /* The mapper has ID -1. A physical device starts at zero. */
+    if(id!=OUTBASE && !(outError=midiOutOpen(&h,(UINT)(id-OUTBASE-2),0L,0L,0))){
+        lstrcpy(outName,id==OUTBASE+1?"MIDI Mapper":"MIDI output");
+        if(id>=OUTBASE+2&&!midiOutGetDevCaps(id-OUTBASE-2,&caps,sizeof(caps)))
+            lstrcpyn(outName,caps.szPname,sizeof(outName));
         output=h;outChoice=id;
     }
     CheckMenuItem(outs,outChoice,MF_CHECKED);

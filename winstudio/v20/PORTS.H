@@ -7,6 +7,8 @@ extern HMIDIOUT output;
 void portMenus(HMENU im,HMENU om);
 int setInput(HWND w,int id);
 int setOutput(int id);
+extern UINT outError;
+extern char outName[40];
 int sendMidi(DWORD m);
 void quiet(void);
 int setVoice(int module,int bank,int pc);

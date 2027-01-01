@@ -41,7 +41,7 @@ static void redraw(void){InvalidateRect(win,NULL,FALSE);}
 static void note(const char *s){lstrcpyn(status,s,sizeof(status));redraw();}
 static void caption(void){
     char b[120];
-    wsprintf(b,"MIDI Studio 2.0   -   %s%s",label,dirty?" *":"");
+    wsprintf(b,"MIDI Studio 2.0.1   -   %s%s",label,dirty?" *":"");
     SetWindowText(win,b);
 }
 static void title(char *name){
@@ -199,11 +199,20 @@ static int confirm(void){
     modal=0;
     return r==IDNO||(r==IDYES&&fileDialog(1));
 }
+/* A driver accepting a message does not guarantee the synth heard it. */
+static void portError(void){
+    char detail[80],msg[110];
+    if(!outError){note("MIDI Out is busy. Please try again.");return;}
+    if(midiOutGetErrorText(outError,detail,sizeof(detail)))lstrcpy(detail,"Driver error");
+    wsprintf(msg,"MIDI Out %u - %s",outError,detail);note(msg);
+}
 static void audition(int key){
+    char msg[100];
     if(!output){note("Choose MIDI Out first.");return;}
     if(preview>=0)quiet();
     preview=key;testAt=timeGetTime();
-    sendMidi(MAKELONG((144+chan)|(key<<8),92));
+    if(!sendMidi(MAKELONG((144+chan)|(key<<8),92))){preview=-1;portError();return;}
+    wsprintf(msg,"Test sent to %s on CH %02d, key %d.",outName,chan+1,key);note(msg);
 }
 static void applyVoice(void){
     if(!setVoice(dev,bank[dev],pc[dev])){note("Select MIDI Out or wait for the driver.");return;}
@@ -235,13 +244,13 @@ static void incoming(DWORD m){
 static void tick(void){
     MS now=timeGetTime();Event *e;static MS painted;
     flushPacket();
-    if(preview>=0&&now-testAt>=450){sendMidi(MAKELONG((128+chan)|(preview<<8),0));preview=-1;}
+    if(preview>=0&&now-testAt>=450){if(!sendMidi(MAKELONG((128+chan)|(preview<<8),0)))portError();preview=-1;}
     if(!mode)return;
     played=now-origin;
     if(mode==2){
         while(cursor<song->n&&song->e[cursor].at<=played){
             e=&song->e[cursor++];
-            if(!sendMidi(MAKELONG(e->s|(e->a<<8),e->b))){stop();note("MIDI output failed.");return;}
+            if(!sendMidi(MAKELONG(e->s|(e->a<<8),e->b))){UINT err=outError;stop();outError=err;portError();return;}
         }
         if(cursor==song->n&&played>=song->e[cursor-1].at+100){stop();return;}
     }
@@ -409,7 +418,13 @@ static void command(int id){
     if(id>=INBASE){
         stop();
         i=id>=OUTBASE?setOutput(id):setInput(win,id);
-        note(i?"Port selection updated.":"Cannot open or close port. Check drivers and other applications.");return;
+        if(id>=OUTBASE){
+            char msg[100];
+            if(!i){portError();return;}
+            if(!output){note("MIDI Out disconnected.");return;}
+            wsprintf(msg,"MIDI Out - %s. Press T to test CH %02d.",outName,chan+1);note(msg);
+        }else note(i?"MIDI In selection updated.":"Cannot open or close MIDI In.");
+        return;
     }
     if(id>=DEV&&id<DEV+3){dev=id-DEV;loadVoice();note("B bank   +/- program   Enter sends live patch");return;}
     if(id>=CH&&id<CH+16){stop();selectChannel(id-CH);return;}
@@ -423,7 +438,8 @@ static void command(int id){
         break;
     case SAVE: stop();fileDialog(1);break;
     case PLAY:
-        if(!output||!song->n){note("Select MIDI Out and load or record a take.");return;}
+        if(!output){note("Choose a port from MIDI Out before playback.");return;}
+        if(!song->n){note("MIDI Out is open. No events. L loads a file, R records, T tests output.");return;}
         stop();cursor=0;base=0;mode=2;origin=timeGetTime();note("Playing file channels.");tick();break;
     case UNDO:
         if(canUndo){tmp=song;song=backup;backup=tmp;canUndo=0;dirty=oldDirty;
@@ -460,7 +476,7 @@ static void command(int id){
           "Comma/Period Move 10 ms   [ ] Gate   Delete Remove   U Undo\n"
           "PgUp/PgDn Time   Home/End Pitch range   P Panic\n"
           "Right-click inserts. Drag a note to move or its right edge to trim.\n"
-          "B Bank   +/- Patch   Enter Send   Esc Exit","MIDI Studio 2.0",MB_OK);
+          "B Bank   +/- Patch   Enter Send   Esc Exit","MIDI Studio 2.0.1",MB_OK);
         modal=0;break;
     }
 }
