@@ -1,12 +1,10 @@
 # MIDI Tools for MS-DOS and Windows 3.x
 
-A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland Sound Canvas SC-55 and Yamaha FB-01. The bench PC is a Pentium 100 MHz with 16 MB RAM, MS-DOS 6.22 and Windows 3.11.
+## MIDI Studio 1.4 for MS-DOS · Current release
 
-**[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
+**[Download FBST14.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FBST14.ZIP)** · [NASM source](fbstudio/v14) · [Setup and shortcuts](fbstudio/v14/README.TXT) · [Print the keyboard overlay](fbstudio/v14/FKEYS.PDF)
 
-## MIDI Studio 1.4 for MS-DOS · Development baseline
-
-**[Download FBST14.ZIP](downloads/FBST14.ZIP)** · [NASM source](fbstudio/v14) · [Setup and shortcuts](fbstudio/v14/README.TXT) · [Print the keyboard overlay](fbstudio/v14/FKEYS.PDF)
+MIDI Studio 1.4 is the main Studio build. Start here to play, record and edit MIDI with the Axiom 25, Yamaha FB-01, Roland SC-55 and optional GAIA SH-01. Future Studio development starts in [fbstudio/v14](fbstudio/v14).
 
 Extract with folders enabled under `C:\FBPLAYER`. Run `STUDIO` from `C:\FBPLAYER\FB14`. The archive includes STUDIO.COM and SBTEST.COM. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 448 KiB free conventional memory plus DOS overhead.
 
@@ -34,7 +32,7 @@ Use `BUILD.BAT` with DOS NASM on the bench. On a modern machine, run `python REL
 
 [1.3 review branch](https://github.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/tree/studio-1.3-review) · The 0.9 two-module release remains below for comparison.
 
-## FB Studio 0.9 for DOS
+## FB Studio 0.9 for DOS · Archived release
 
 [Download FBST09.ZIP](downloads/FBST09.ZIP) · [Studio source](fbstudio/v09) · [Setup and controls](fbstudio/v09/README.TXT) · [Read the source step by step](docs/SOURCE.md)
 
@@ -114,6 +112,10 @@ If it still fails, record a few keys on track 1 and inspect the recorded notes. 
 
 ## What's in the kit
 
+**[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
+
+The bench PC is a Pentium 100 MHz with 16 MB RAM, MS-DOS 6.22 and Windows 3.11.
+
 | File | Use |
 | --- | --- |
 | FBIN16.WRK | Two test notes and a live keyboard track |
@@ -156,7 +158,7 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 - **Yamaha FB-01** — The [owner’s manual](https://www.opl3.com/wp-content/uploads/2018/11/FB01E.pdf) lists the factory voices on printed page 7 and describes MIDI messages and data layouts on pages 46–57. See also the [service manual](https://www.opl3.com/wp-content/uploads/2018/11/FB-01_SERVICE_MANUAL.pdf) and [Llama Music’s FB-01 resources](https://llamamusic.com/fb01/index.html).
 - **Roland Sound Canvas SC-55** — The [owner’s manual and MIDI implementation](https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf#page=74) are useful alongside the [two-module routing and SysEx notes](docs/PAIR.TXT).
 - **M-Audio Axiom** — The [Axiom user guide](https://c3.zzounds.com/media/060801_Axiom_UG_EN01-20606b7f16e96880597bb2c1076ad0a1.pdf) covers controller assignments. The [Bitwig Axiom 25 script](https://github.com/phaethon/bitwig-axiom/blob/5fe28ba34b214394235b98a35ca868b3cb1cca31/axiom25.control.js) helped explain relative encoder values around 64.
-- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v09/SB.INC).
+- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v14/SB.INC).
 - **Windows 3.1x** — The [Windows 3.1 SDK archive at PCjs](https://www.pcjs.org/software/pcx86/sdk/windows/3.10/) and [Eric’s Windows 3.x resources](https://ericexperiment.com/windows3x) provide background for the Windows edition of FB Keys.
 
 ### Projects and examples that informed the design
