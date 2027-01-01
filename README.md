@@ -4,11 +4,24 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
-## FB Studio 0.6 for DOS
+## FB Studio 0.7 for DOS
 
-[Download FBST06.ZIP](downloads/FBST06.ZIP) · [Studio source](fbstudio/v06) · [Setup and controls](fbstudio/v06/README.TXT) · [Read the source step by step](docs/SOURCE.md)
+[Download FBST07.ZIP](downloads/FBST07.ZIP) · [Studio source](fbstudio/v07) · [Setup and controls](fbstudio/v07/README.TXT) · [Read the source step by step](docs/SOURCE.md)
 
-Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB06`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
+Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB07`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
+
+### K — Piano roll
+
+Press **K** from the editor or channel monitor to see pitches and note lengths during playback or recording. **K**, **Esc** or a right click returns to the screen you came from without stopping the transport. The display is read-only.
+
+![Piano roll in DOSBox with a red playhead, cyan Yamaha notes, green Roland notes and yellow drums](docs/ROLL07.png)
+
+- **Tab** isolates each source channel with notes, then returns to all channels.
+- **Up / Down** shifts the keyboard. **+ / −** changes the time scale.
+- **Left / Right** browses pages while stopped. **Home** returns to the beginning.
+- **Space** plays from the beginning or stops. Click the bottom strip for mouse controls.
+
+The red playhead follows the song across pages. In DUO mode, cyan marks the FB-01, green marks the SC-55 and yellow marks percussion. Bars measure key presses. Sustain and release tails can sound beyond the end of a bar.
 
 ### Yamaha and Roland together
 
@@ -21,11 +34,11 @@ Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAY
 
 ![Studio 0.6 configuration screen running in DOSBox with test assignments](docs/DUO06.png)
 
-**Stopping DUO** sets the Yamaha to EPiano1 with eight notes on channel 16 and turns Roland part 16 reception off. It leaves Roland parts 1–15 on their numbered channels. Studio cannot recover prior front-panel edits. Read the [setup and preset notes](fbstudio/v06/README.TXT) before using custom configurations.
+**Stopping DUO** sets the Yamaha to EPiano1 with eight notes on channel 16 and turns Roland part 16 reception off. It leaves Roland parts 1–15 on their numbered channels. Studio cannot recover prior front-panel edits. Read the [setup and preset notes](fbstudio/v07/README.TXT) before using custom configurations.
 
 **F** cycles through DUO, FILE CH for original MIDI channels and NOTE CH for a single voice. Live playing and recording still use NOTE CH. Imports support SMF 0 and 1 with PPQN timing, up to 64 tracks, 65,534 bytes and 16,384 events. Allow 448 KiB of conventional memory. Live recording holds 4,096 events.
 
-The DOSBox screen and emulated MIDI output have been checked. Physical two-module testing remains open. [Previous Studio 0.5](downloads/FBST05.ZIP) and [Studio 0.4](downloads/FBST04.ZIP) remain available.
+The DOSBox screen and emulated MIDI output have been checked. Physical two-module testing remains open. [Previous Studio 0.6](downloads/FBST06.ZIP), [Studio 0.5](downloads/FBST05.ZIP) and [Studio 0.4](downloads/FBST04.ZIP) remain available.
 
 ## Standalone FB Keys
 
@@ -85,9 +98,9 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 
 | Tool | How we used it |
 | --- | --- |
-| [NASM](https://www.nasm.us/) | Assembles the 16-bit DOS programs into `.COM` files. See the [Studio build instructions](fbstudio/v06/README.TXT). |
+| [NASM](https://www.nasm.us/) | Assembles the 16-bit DOS programs into `.COM` files. See the [Studio build instructions](fbstudio/v07/README.TXT). |
 | [Python 3](https://www.python.org/) | Generates the text screens, builds the Cakewalk kit and runs the automated tests. |
-| [Unicorn Engine](https://www.unicorn-engine.org/) | Runs the assembled DOS code against a simulated Sound Blaster DSP, timer, keyboard, mouse and file system in [TEST.PY](fbstudio/v06/TEST.PY). |
+| [Unicorn Engine](https://www.unicorn-engine.org/) | Runs the assembled DOS code against a simulated Sound Blaster DSP, timer, keyboard, mouse and file system in [TEST.PY](fbstudio/v07/TEST.PY). |
 | [DOSBox](https://www.dosbox.com/) | Checks the text interface, file browser and MIDI playback in a DOS environment. |
 | [Mido](https://mido.readthedocs.io/) | Provides an independent reading of MIDI files for comparing the order and contents of Studio’s outgoing messages. |
 | Cakewalk Professional and the DOS ASC2CAKE converter | ASC2CAKE converts the [ASC sources](src/README.md) into WRK projects for playback and MIDI Thru testing. The [kit build guide](docs/BUILD.md) explains which files to supply. |
@@ -98,7 +111,7 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 - **Yamaha FB-01** — The [owner’s manual](https://www.opl3.com/wp-content/uploads/2018/11/FB01E.pdf) lists the factory voices on printed page 7 and describes MIDI messages and data layouts on pages 46–57. See also the [service manual](https://www.opl3.com/wp-content/uploads/2018/11/FB-01_SERVICE_MANUAL.pdf) and [Llama Music’s FB-01 resources](https://llamamusic.com/fb01/index.html).
 - **Roland Sound Canvas SC-55** — The [owner’s manual and MIDI implementation](https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf#page=74) are useful alongside the [two-module routing and SysEx notes](docs/PAIR.TXT).
 - **M-Audio Axiom** — The [Axiom user guide](https://c3.zzounds.com/media/060801_Axiom_UG_EN01-20606b7f16e96880597bb2c1076ad0a1.pdf) covers controller assignments. The [Bitwig Axiom 25 script](https://github.com/phaethon/bitwig-axiom/blob/5fe28ba34b214394235b98a35ca868b3cb1cca31/axiom25.control.js) helped explain relative encoder values around 64.
-- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v06/SB.INC).
+- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v07/SB.INC).
 - **Windows 3.1x** — The [Windows 3.1 SDK archive at PCjs](https://www.pcjs.org/software/pcx86/sdk/windows/3.10/) and [Eric’s Windows 3.x resources](https://ericexperiment.com/windows3x) provide background for the Windows edition of FB Keys.
 
 ### Projects and examples that informed the design
