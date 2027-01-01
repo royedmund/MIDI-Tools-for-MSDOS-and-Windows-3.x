@@ -1,20 +1,26 @@
 # MIDI Tools for MS-DOS and Windows 3.x
 
+## Studio source releases
+
+Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) · [Review and build notes](STUDIO.md)
+
+**Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
+
 ## MIDI Studio 2.0.1 for Windows 3.1x · Win16 preview
 
-**[Download WINST20.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/WINST20.ZIP)** · [Open Watcom source](winstudio/v20) · [Setup, controls and limits](winstudio/v20/README.TXT)
+**[Download WIN20SRC.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/WIN20SRC.ZIP)** · [Open Watcom source](winstudio/v20) · [Setup, controls and limits](winstudio/v20/README.TXT)
 
-Extract the WIN20 folder and launch WINSTUD.EXE from Windows File Manager. Choose MIDI Out and press T to test the selected channel without a file. Open TAKE01.MID and press Space to play two notes on channel 16. Version 2.0.1 distinguishes an empty take from a disconnected port and reports MIDI output errors. MIDI In enables Axiom recording. Press F1 for controls.
+**For source review only pending independent assessment.** A local rebuild reproduced the previous executable. Defer running the Windows build. Version 2.0.1 distinguishes an empty take from a disconnected port and reports MIDI output errors. MIDI In enables Axiom recording. Press F1 for controls.
 
-The piano roll and event list share a selection. Playback uses file channels. Live patch selection covers the SC-55, FB-01 and GAIA. Use DOS 1.7 for automatic TRIO routing and FB-01 voice editing. The Win16 executable was cross-built and its file engine tested separately. Windows GUI and MIDI hardware tests are pending.
+The piano roll and event list share a selection. Playback uses file channels. Live patch selection covers the SC-55, FB-01 and GAIA. Use DOS 1.7 for automatic TRIO routing and FB-01 voice editing. The file engine was tested separately. Physical MIDI output remains unconfirmed.
 
 ## MIDI Studio 1.7 for MS-DOS · Current release
 
-**[Download FBST17.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FBST17.ZIP)** · [NASM source](fbstudio/v17) · [Setup and shortcuts](fbstudio/v17/README.TXT) · [Print the keyboard overlay](fbstudio/v17/FKEYS.PDF)
+**[Download DOS17SRC.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/DOS17SRC.ZIP)** · [NASM source](fbstudio/v17) · [Setup and shortcuts](fbstudio/v17/README.TXT) · [Print the keyboard overlay](fbstudio/v17/FKEYS.PDF)
 
 MIDI Studio 1.7 is the main Studio build. Start here to play, record and edit MIDI with the Axiom 25, Yamaha FB-01, Roland SC-55 and optional GAIA SH-01. Future Studio development starts in [fbstudio/v17](fbstudio/v17).
 
-Extract with folders enabled under `C:\FBPLAYER`. Run `STUDIO` from `C:\FBPLAYER\FB17`. The archive includes STUDIO.COM and SBTEST.COM. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 448 KiB free conventional memory plus DOS overhead.
+Extract with folders enabled under `C:\FBPLAYER`. In a fresh `C:\FBPLAYER\FB17` directory, review the files and run `BUILD` with NASM on your PATH. After a successful build run `STUDIO`. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 448 KiB free conventional memory plus DOS overhead.
 
 ### Graphical piano roll at 1024 × 768
 
@@ -29,7 +35,7 @@ Stop playback and press **H** on the main panel or **G** in the event or score e
 
 The graphical screen uses a banked VESA 1024 × 768 × 8-bit mode. No DOS extender is needed to run Studio. If that mode is unavailable, **K** and **N** keep working in text mode. DOSBox and simulated BIOS tests passed. Testing on the physical video card and GM-6 is pending.
 
-[Previous 1.6 release](downloads/FBST16.ZIP) · [1.6 source](fbstudio/v16)
+[1.6 source](fbstudio/v16)
 
 ### Axiom 25 live instrument selection
 
@@ -49,7 +55,7 @@ These are custom controller assignments. **CC20** selects the module, **CC21** s
 
 **Esc** at idle opens an [exit confirmation](docs/EXIT16.png). With pending changes, **Y** saves the listed items, **N** discards them and exits, and **Esc** returns. A failed save keeps Studio open. The second page of [FKEYS.PDF](fbstudio/v17/FKEYS.PDF) covers the Score editor.
 
-[Previous 1.5 release](downloads/FBST15.ZIP) · [1.5 source](fbstudio/v15)
+[1.5 source](fbstudio/v15)
 
 ![DOSBox capture of the linked score and velocity lane](docs/SCORE15.png)
 
@@ -72,7 +78,7 @@ Stop with **S** and press **N**. The red note, performance bar and time readout 
 
 This is a four-quarter staff guide with one part per MIDI source channel. Channel 10 uses drum numbers. Type 1 tracks sharing a channel appear together. The grid leaves performance timing alone. **W** writes a new Type 0 file with millisecond timing. It omits the original tempo map, track structure, SysEx and notation metadata. Keep the original MIDI file.
 
-[Previous Studio 1.4 release](downloads/FBST14.ZIP) · [1.4 source](fbstudio/v14)
+[1.4 source](fbstudio/v14)
 
 ### First session
 
@@ -98,7 +104,7 @@ Use `BUILD.BAT` with DOS NASM on the bench. On a modern machine, run `python REL
 
 ## FB Studio 0.9 for DOS · Archived release
 
-[Download FBST09.ZIP](downloads/FBST09.ZIP) · [Studio source](fbstudio/v09) · [Setup and controls](fbstudio/v09/README.TXT) · [Read the source step by step](docs/SOURCE.md)
+[Studio source](fbstudio/v09) · [Setup and controls](fbstudio/v09/README.TXT) · [Read the source step by step](docs/SOURCE.md)
 
 Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB09`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
 
@@ -144,7 +150,7 @@ The red playhead follows the song. Overlapping notes on one channel share a bar 
 
 **F** cycles through DUO, FILE CH for original MIDI channels and NOTE CH for a single voice. Live playing and recording still use NOTE CH. Imports support SMF 0 and 1 with PPQN timing, up to 64 tracks, 65,534 bytes and 16,384 events. Allow 448 KiB of conventional memory. Live recording holds 4,096 events.
 
-The DOSBox screen and emulated MIDI output have been checked. Physical two-module testing remains open. [Previous Studio 0.8](downloads/FBST08.ZIP), [Studio 0.7](downloads/FBST07.ZIP), [Studio 0.6](downloads/FBST06.ZIP), [Studio 0.5](downloads/FBST05.ZIP) and [Studio 0.4](downloads/FBST04.ZIP) remain available.
+The DOSBox screen and emulated MIDI output have been checked. Physical two-module testing remains open.
 
 ## Standalone FB Keys
 

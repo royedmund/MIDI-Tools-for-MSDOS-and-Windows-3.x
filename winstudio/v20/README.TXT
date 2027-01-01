@@ -1,9 +1,17 @@
 MIDI STUDIO 2.0.1 /   WINDOWS 3.1x   /   FIRST WIN16 PREVIEW
 =============================================================
 
+Security hold - review only
+---------------------------
+Defender blocked the previous Windows archive. The same source builds
+the same program. Defer running it pending independent review. Keep
+protection enabled. The steps below document the workflow after review.
+
 Quick start
 -----------
-Extract WIN20 under C:\FBPLAYER with paths enabled. Keep the INI files
+Extract WIN20SRC.ZIP to a fresh folder with paths enabled. In WIN20,
+review the source and BUILD.BAT first. From an Open Watcom DOS prompt
+with Win16 support, run BUILD and check for success. Keep the INI files
 beside WINSTUD.EXE. Start it from Windows File Manager. Leave DOS
 Studio installed in its own folder. No Win32s or DOS extender is needed.
 
@@ -86,6 +94,9 @@ sets INCLUDE for Win16 and links PREVIEW.EXE before copying it.
 WINSTUD.C handles the GUI and transport. PORTS.C handles drivers and
 patches. SONG.C is the portable file and note engine.
 
+Local build required. No executable is distributed.
+The previous ZIP triggered a Defender alert. Independent review is pending.
+Leave flagged files blocked. Do not override security warnings.
 Cross-built with Open Watcom 2.0. Win16 NE header and imports checked.
 CHECK.C passed with 16-bit Watcom DOS in DOSBox and with GCC. To repeat
 in an empty DOS test folder, copy CHECK.C, SONG.C, SONG.H and TAKE01.MID.

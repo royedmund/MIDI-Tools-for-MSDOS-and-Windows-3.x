@@ -1,17 +1,18 @@
 MIDI STUDIO 1.7   /   MS-DOS BASELINE    /    FB-01 + SC-55 + GAIA SH-01
 ========================================================================
-Extract FBST17.ZIP with folders enabled under C:\FBPLAYER.
+Extract DOS17SRC.ZIP with folders enabled under C:\FBPLAYER.
 Run from a fresh folder so earlier editions and takes stay independent.
 
   C:
   CD \FBPLAYER\FB17
+  BUILD
   STUDIO
 
 Pentium 100 bench target. Requires a 386 or newer, VGA colour text, DOS
 6.22, 448 KiB free conventional memory plus DOS overhead and a Sound
 Blaster DSP 2.x MIDI adapter. Keep your working BLASTER setting and GM-6
 driver on COM2. The 386 instructions and FS/GS registers are intentional.
-The included binaries run without Python. To rebuild both COM files use
+Build locally before starting Studio. No Python is needed on DOS. Use
 BUILD.BAT with NASM.EXE on your PATH and its DOS extender available.
 The batch file assembles temporary outputs before rotating the binaries.
 
@@ -662,7 +663,9 @@ scenarios. TIMING.PY checks conductor tempo, long deltas, stable merge
 and fractional carry, plus undo at segment boundaries. DOSBox checks cover VGA and the DOS NASM build.
 Real SB 2.0, Axiom, GM-6 and synth checks remain for this release.
 
-Run python RELEASE.PY on a modern build host for a fresh tested ZIP.
+Run python RELEASE.PY on a modern build host for a tested source ZIP.
+Use a clean checkout. The five BIN files are compressed screen data.
+COM files stay in the temporary test directory.
 HISTORY.INC stores one undo point in the inactive bank. During overdub,
 the backing take occupies at most 32 KiB of that bank. New events start
 64 KiB above it. Undo swaps banks, preserving the 448 KiB requirement.
