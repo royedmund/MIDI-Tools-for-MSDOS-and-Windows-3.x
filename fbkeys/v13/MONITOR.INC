@@ -4,12 +4,17 @@ exprvalue db 127
 sources dw voice,bank,volume,pan,modvalue,exprvalue,floor,ceiling
 lower db 1,3,0,0,0,0,1,1
 upper db 48,7,127,127,127,127,127,127
+; SI selects the knob and BH is the incoming CC value. Decode the
+; signed movement, multiply by the step and clamp to the parameter
+; range. Return carry set if nothing changed.
 relative:
  movzx ax,bh
  cmp byte [modes+si],1
  jne .twos
  sub ax,64
  jmp .delta
+; In seven-bit two's complement, 127 means minus one. In sign
+; magnitude, 65 means minus one.
 .twos:
  cmp byte [modes+si],2
  jne .sign
@@ -89,6 +94,9 @@ none db '   --',0
 erase db '                                                                        ',0
 
 ; Entry from parser with AH status high nibble, BL and BH data.
+; Move seven four-byte rows down before inserting the newest event.
+; Copy backwards because the regions overlap, then restore forward
+; string operations.
 capture:
  push bx
  push ax
@@ -128,6 +136,8 @@ capture:
 .done:
  ret
 
+; Release any held keys before pausing forwarding. The parser sends
+; events to capture while this screen owns the keyboard.
 enterMonitor:
  call panic
  mov byte [learning],255
@@ -147,6 +157,8 @@ enterMonitor:
  line 21,4,1fh,keysm
  line 23,4,1fh,morem
  jmp resetguide
+; Monitor key handler. Number keys change the selected knob. R cycles
+; modes manually and Enter accepts a proposed mode.
 monkey:
  cmp al,27
  je leaveMonitor
@@ -207,6 +219,8 @@ resetguide:
  mov word [samplecount],0
  mov byte [suggest],255
  jmp main
+; Collect three matching clockwise CC values, then three anticlockwise
+; values. Other channel traffic can still appear in the event list.
 detect:
  mov si,[selected]
  mov word [hint],noroute
@@ -225,6 +239,9 @@ accept:
  mov [modes+si],al
  mov word [hint],applied
  jmp main
+; Space moves to the next direction only once three values have
+; arrived. A suggestion of 255 means the samples do not identify a
+; mode reliably.
 advance:
  cmp byte [probephase],1
  jne .finish
@@ -306,6 +323,8 @@ advance:
  mov word [hint],proposal
  jmp main
 proposal db 'Check the suggestion above. Enter applies it. D restarts the test.',0
+; Draw the selected assignment, newest events and calibration samples.
+; A missing second data byte is represented internally by 255.
 monvalues:
  call screen
  line 4,4,1eh,erase

@@ -7,3 +7,4 @@
 *.INI binary
 *.COM binary
 *.BAT text eol=crlf
+*.BIN binary

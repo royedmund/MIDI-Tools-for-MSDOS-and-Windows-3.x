@@ -4,7 +4,21 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
+## FB Studio 0.4 for DOS
+
+[Download FBST04.ZIP](downloads/FBST04.ZIP) · [Studio source](fbstudio/v04) · [Setup and controls](fbstudio/v04/README.TXT) · [Read the source step by step](docs/SOURCE.md)
+
+Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB04`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
+
+Studio merges supported format 0 and 1 files onto one note channel. The 0.4 browser and importer have been tested in emulation. The earlier 0.2 bench tests confirmed recording, reload, playback and FB-01 voice reception. Use the return cable from the Yamaha for voice reads and reconnect the Axiom for live playing.
+
 ## Standalone FB Keys
+
+[Download FBKEYS14.ZIP](downloads/FBKEYS14.ZIP) · [DOS 1.4 source](fbkeys/v14) · [Keyboard and controller setup](fbkeys/v14/README.TXT)
+
+Version 1.4 shows the raw MIDI byte count and checks up to 32 incoming bytes per pass. Use the counter to distinguish a silent input from a controller mapping issue.
+
+## Previous FB Keys releases
 
 **[Download FB Keys 1.3 for DOS](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FBKEYS13.ZIP)** · [Quick start](fbkeys/v13/README.TXT)
 

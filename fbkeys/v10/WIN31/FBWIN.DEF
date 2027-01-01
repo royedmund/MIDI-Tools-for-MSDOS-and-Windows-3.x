@@ -1,7 +1,11 @@
+; Win16 linker options for FBWIN.EXE. The dialog shares one data
+; segment with its MIDI handles and the driver-owned message buffer.
 NAME FBWIN
 DESCRIPTION 'FB Keys - Yamaha FB-01 MIDI router'
 EXETYPE WINDOWS
 CODE PRELOAD MOVEABLE DISCARDABLE
 DATA PRELOAD FIXED SINGLE
+; Both sizes are in bytes. The local heap serves Windows allocations
+; and the stack holds function calls and local variables.
 HEAPSIZE 4096
 STACKSIZE 8192

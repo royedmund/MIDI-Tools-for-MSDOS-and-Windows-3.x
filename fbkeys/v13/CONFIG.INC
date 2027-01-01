@@ -6,6 +6,9 @@ badfile db 'INI invalid / unavailable. Defaults active. W replaces.',0
 loaded db 'FBKEYS.INI loaded',0
 saved db 'Saved FBKEYS.INI',0
 failed db 'Save failed. Check disk, permissions and FBKEYS.$$$',0
+; One byte per setting in the same order as layout. The first eight
+; mapping slots are knobs, the next eight are pads. Channel zero
+; denotes an unused assignment.
 settings:
 bank db 4
 voice db 21
@@ -25,6 +28,8 @@ fields equ $-settings
 buffer times inilen+1 db 0
 candidate times fields db 0
 
+; A missing file leaves the compiled defaults active. Read one extra
+; byte so an overlong file cannot look like a valid settings file.
 loadini:
  mov dx,inifile
  mov ax,3d00h
@@ -46,6 +51,8 @@ loadini:
  pop ax
  popf
  jc .bad
+; A version 1.2 file ends after 702 bytes. Supply default encoder
+; modes and steps from the new template, then validate as usual.
  cmp ax,702
  jne .full
  mov si,template+702
@@ -63,6 +70,9 @@ loadini:
  mov di,[si]
  xor ax,ax
  mov cx,3
+; Accumulate three decimal digits, then put back the template digits
+; in the read buffer. A later whole-file comparison checks every other
+; character.
 .num:
  mov dl,[buffer+di]
  sub dl,48
@@ -95,6 +105,9 @@ loadini:
  cmp al,[candidate+5]
  ja .bad
  xor bx,bx
+; Check the velocity bounds and each active mapping before replacing
+; live settings. Reject duplicate type, channel and number
+; combinations.
 .validate:
  mov al,[candidate+6+bx]
  test al,al
@@ -138,6 +151,8 @@ loadini:
  mov word [notice],badfile
  ret
 
+; W silences the instrument and encodes the current settings into the
+; template. Work from right to left to keep leading zeroes.
 saveini:
  call panic
  mov byte [learning],255
@@ -164,6 +179,8 @@ saveini:
  cmp bx,fields
  jb .encode
  xor cx,cx
+; DOS create-new refuses to overwrite a leftover temporary file. Check
+; the full write and close before renaming the existing INI to BAK.
  mov dx,tempfile
  mov ah,5bh
  int 21h
@@ -200,6 +217,8 @@ saveini:
  mov ah,56h
  int 21h
  jnc .ok
+; The final rename failed. Try to restore the old file from the
+; backup. The failure notice remains visible.
  mov dx,bakfile
  mov di,inifile
  mov ah,56h

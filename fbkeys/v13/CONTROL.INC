@@ -1,3 +1,6 @@
+; learning is a zero-based control slot. Value 255 means normal
+; playing. In series mode each successful assignment arms the next
+; knob.
 series db 0
 learning db 255
 lastcc db 0
@@ -23,6 +26,9 @@ clear:
  mov byte [channels+bx],0
  mov byte [ids+bx],0
  jmp cancel
+; BIOS scan codes distinguish F1 to F8 (learn a pad) from Shift plus
+; F1 to F8 (remember the current bank and voice). W saves them to
+; disk.
 function:
  mov al,ah
  sub al,3bh
@@ -74,6 +80,8 @@ controls:
 .off:
  ; preserve release velocity
  mov dl,1
+; Match the message type, source channel and number together. The same
+; CC number on another Axiom zone can control a different function.
 .find:
  mov dh,[channel]
  xor si,si
@@ -98,6 +106,8 @@ controls:
  je .skip
  test bh,bh
  jz .skip
+; Store the mapping without also changing the sound. Ignore note
+; releases while assigning pads.
 .assign:
  movzx si,byte [learning]
  cmp si,8
@@ -127,6 +137,8 @@ controls:
 .pass:
  clc
  ret
+; During a learn session, a duplicate control must not overwrite
+; another slot. During play, a matching pad recalls a favourite.
 .match:
  cmp byte [learning],255
  je .apply
@@ -153,6 +165,9 @@ controls:
  mov [voice],al
  mov byte [delaycc],2
  jmp .skip
+; The first two knobs select voice and bank. Absolute values use
+; integer scaling from 128 possible positions to 48 voices or five ROM
+; banks.
 .rotary:
  cmp byte [modes+si],0
  je .absolute
@@ -189,9 +204,14 @@ controls:
  cmp al,[voice]
  je .skip
  mov [voice],al
+; Restart a short delay on each change. Send only the final selection
+; once the knob settles.
 .later:
  mov byte [delaycc],6
  jmp .skip
+; B3 to B6 translate to volume, pan, modulation and expression. B7 and
+; B8 set local limits on note velocity. Zero must remain available for
+; note releases.
 .live:
  cmp si,6
  jae .velocity

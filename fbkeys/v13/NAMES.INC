@@ -1,3 +1,5 @@
+; The screen indexes this table by ROM bank and voice. Keep 48 entries
+; per bank, each padded to seven characters followed by zero.
  db 'Brass  ',0 ; 3/01
  db 'Horn   ',0 ; 3/02
  db 'Trumpet',0 ; 3/03

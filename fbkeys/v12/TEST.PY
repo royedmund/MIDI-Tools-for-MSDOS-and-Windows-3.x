@@ -4,6 +4,9 @@ from unicorn import *
 from unicorn.x86_const import *
 from collections import deque
 
+# Run the assembled program in memory with a synthetic BLASTER
+# environment. keyboard supplies hex MIDI bytes and keys supplies PC
+# keystrokes. No physical ports are opened.
 def run(base, keyboard, keys, present=True, ini=None):
     u=Uc(UC_ARCH_X86,UC_MODE_16)
     u.mem_map(0,1048576)
@@ -21,11 +24,15 @@ def run(base, keyboard, keys, present=True, ini=None):
     ticks=[0]
     until=[0]
     result=[]
+    # Model the DSP ready flag and its input queue. A status read reports
+    # availability without consuming the byte.
     def read(u,p,size,arg):
         if p==base+14:return 128 if data else 0
         if p==base+10:return data.popleft()
         assert p in (base+6,base+12)
         return 0
+    # Before UART mode the DSP answers reset and version requests. After
+    # command 34h, collect the outgoing stream for comparison.
     def write(u,p,size,v,arg):
         if p==base+6:
             if v==0 and present:
@@ -42,6 +49,9 @@ def run(base, keyboard, keys, present=True, ini=None):
             mode[0]=True
             data.extend(bytes.fromhex(keyboard))
         else:raise AssertionError(v)
+    # Provide the BIOS keyboard and clock services used by the COM file.
+    # Advancing simulated time lets setup and knob delays finish without
+    # sleeping.
     def intr(u,n,arg):
         func=u.reg_read(UC_X86_REG_AH)
         if n==16:return
@@ -89,6 +99,8 @@ def run(base, keyboard, keys, present=True, ini=None):
         assert len(times)>=3 and times[1]-times[0]>=5 and times[2]-times[1]>=5
     return bytes(out)
 
+# Exercise both bench addresses. The F8 clock byte interrupts a note
+# pair to test running status. The trailing Esc also checks cleanup.
 for base in (0x240,0x220):
     out=run(base,'90 3c f8 64 3c 00 81 42 01 b7 40 7f 40 00 ef 21 45 d0 45 c0 22 f0 43 01 f7 92 31 41','pntbscv\x1b')
     for seq in ('f0 43 75 00 18 01 0f f7 f0 43 75 00 18 04 03 f7 f0 43 75 00 18 05 14 f7',
@@ -113,6 +125,8 @@ for i,v in enumerate([17,19,21,23,25,26,30,31]):
         assert bytes([240,67,117,0,24,5,v-1,247]) in a
         assert bytes.fromhex('9f 24') not in a
 ini=Path(__file__).with_name('DEFAULT.INI').read_bytes()
+# Change one fixed-width value in a test copy. Keep all later fields
+# at their original byte offsets.
 def change(b,section,key,value):
     pre,post=b.split(('['+section+']').encode())
     return pre+('['+section+']').encode()+post.replace((key+'=000').encode(),('%s=%03d'%(key,value)).encode(),1)

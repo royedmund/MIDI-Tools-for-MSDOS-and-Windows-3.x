@@ -1,7 +1,10 @@
-; FBKEYS 1.0 - standalone DOS Sound Blaster DSP MIDI bridge
+; FBKEYS 1.3 - standalone DOS Sound Blaster DSP MIDI bridge
 ; nasm -f bin FBKEYS.ASM -o FBKEYS.COM
 bits 16
 org 100h
+; A COM file starts at offset 100h. DOS leaves a pointer to the
+; environment at PSP offset 2Ch. Find BLASTER there before touching
+; any I/O ports.
 start:
  cld
  mov es,[2ch]
@@ -21,6 +24,8 @@ start:
  jmp .next
 .found:
  add di,8
+; Read the A field as a hexadecimal base address. For A240 the reset,
+; data, write and status ports are 246h, 24Ah, 24Ch and 24Eh.
 .scan:
  mov al,[es:di]
  inc di
@@ -47,6 +52,8 @@ start:
  call loadini
  call reset
  jc fail
+; Ask for the DSP version. Read both reply bytes so the minor version
+; cannot be mistaken for the first MIDI byte.
  mov al,0e1h
  call send
  call readwait
@@ -56,6 +63,8 @@ start:
  jc fail
  cmp byte [ver],2
  jb fail
+; Command 34h selects polled MIDI UART mode. Until reset, subsequent
+; writes are MIDI bytes for the external instrument.
  mov al,34h
  call send
  mov ax,3
@@ -65,6 +74,8 @@ start:
  int 10h
  call paint
  call setup
+; Poll the DSP first. Keyboard checks never wait for a key, so an idle
+; PC keyboard does not interrupt live playing.
 main:
  mov dx,[base]
  add dx,14
@@ -75,6 +86,8 @@ main:
  in al,dx
  call parse
 .keys:
+; Check for a keystroke, then update the screen only when the BIOS
+; tick changes. delaycc counts these ticks, not incoming messages.
  mov ah,1
  int 16h
  jnz key
@@ -91,6 +104,9 @@ main:
 .draw:
  call values
  jmp main
+; BIOS returns the character in AL and scan code in AH. The test key
+; generates its own note, so it can verify output with no keyboard
+; connected.
 key:
  xor ah,ah
  int 16h
@@ -148,6 +164,9 @@ key:
  cmp al,'c'
  je .down
  jmp main
+; Release sustain (CC64), send All Notes Off (CC123), then explicitly
+; release each tracked pitch. Centre pitch bend at 4000h in BX, which
+; sends MIDI data bytes 00h and 40h.
 .panic:
  mov byte [delaycc],0
  call panic
@@ -196,6 +215,8 @@ key:
 .vol:
  call level
  jmp main
+; Give the final note releases time to leave the UART before resetting
+; the DSP and restoring DOS text mode.
 quit:
  call panic
  mov cx,2
@@ -237,6 +258,8 @@ reset:
 .bad:
  stc
  ret
+; Wait for bit 7 of the read status port to become set. On success AL
+; holds a byte and carry is clear. Carry set reports a timeout.
 readwait:
  mov dx,[base]
  add dx,14
@@ -253,6 +276,9 @@ readwait:
  in al,dx
  clc
  ret
+; AL is one outgoing byte. Bit 7 at base + 0Ch means busy, the
+; opposite sense to the receive flag. Preserve the caller's loop
+; count.
 send:
  push ax
  push cx
@@ -271,6 +297,9 @@ send:
  pop ax
  out dx,al
  ret
+; CX is the requested delay in BIOS ticks (about 55 ms each). This
+; routine uses SI for the start time. Save SI around calls inside a
+; packet loop.
 waitticks:
  push bp
  mov bp,cx
@@ -315,10 +344,15 @@ panic:
  mov bx,4000h
  mov al,0efh
  jmp msg
+; Stop held notes before changing patches. The three eight-byte Yamaha
+; packets set Instrument 1 receive channel, bank and voice in that
+; order.
 setup:
  call panic
  mov cx,2
  call waitticks
+; The screen numbers banks and voices from 1. Subtract one only when
+; preparing the packet, leaving the displayed selection unchanged.
  mov al,[bank]
  dec al
  mov [syx+14],al
@@ -343,6 +377,8 @@ setup:
  mov bh,[pan]
  mov al,0bfh
  call msg
+; Send CC7 on channel 16. The setup routine falls through here after
+; sending pan, and the volume keys can enter here directly.
 level:
  mov bl,7
  mov bh,[volume]
@@ -350,6 +386,9 @@ level:
  jmp msg
 
 ; Running status survives real-time bytes. System common and SysEx cancel it.
+; AL is one input byte. A channel status starts a message. Save that
+; status for repeated data pairs. For example 92 3C 64 3C 00 plays
+; then releases middle C on input channel 3.
 parse:
  cmp al,0f8h
  jae .ret
@@ -363,6 +402,9 @@ parse:
  mov [status],al
 .ret:
  ret
+; Keep the low nibble as a one-based channel for display. AH then
+; holds the command. Program change and channel pressure each have
+; just one data byte.
 .data:
  mov ah,[status]
  test ah,ah
@@ -397,12 +439,17 @@ parse:
  mov al,bl
  call send
  jmp .count
+; BL now holds the note or controller number. BH holds velocity or
+; controller value. The input status remains available for the next
+; pair.
 .complete:
  mov byte [partial],0
  mov bl,[first]
  mov bh,al
  cmp byte [monactive],0
  jne capture
+; Carry set means learning, a pad or a knob handled this message. Do
+; not forward it a second time.
  call controls
  jc .ret
  cmp ah,0b0h
@@ -440,6 +487,8 @@ parse:
 .stop:
  call panic
  ret
+; A Note On with velocity zero also releases the key. Keep it out of
+; the held list so panic only needs to release outstanding pitches.
 .notes:
  cmp ah,90h
  ja .forward
@@ -463,6 +512,8 @@ parse:
  mov [held+si],al
  mov [note],bl
  mov [vel],al
+; The command is in the high nibble of AH. Setting the low four bits
+; to 15 sends on channel 16 regardless of the input channel.
 .forward:
  mov al,ah
  or al,15
@@ -478,6 +529,8 @@ parse:
  mov si,%4
  call puts
 %endmacro
+; SI points to a zero-terminated label. ES:DI addresses a screen cell.
+; STOSW writes the character in AL and its colour in AH together.
 puts:
  lodsb
  test al,al
@@ -506,6 +559,8 @@ paint:
  line 17,4,17h,keys4
  line 19,4,1fh,keys5
  line 23,4,70h,footer
+; Refresh the changing fields over the labels drawn by paint. Each
+; colour text cell occupies two bytes in the B800h video segment.
 values:
  cmp byte [monactive],0
  jne monvalues
@@ -553,6 +608,8 @@ values:
 %endmacro
  field 6,3,bank
  field 6,10,voice
+; Find the name by counting 48 entries per bank starting at bank 3.
+; Multiply by eight for seven label characters and a zero terminator.
  mov al,[bank]
  sub al,3
  mov ah,48
@@ -579,6 +636,9 @@ values:
  jmp decimal
 number:
  xor ah,ah
+; Divide by ten to collect digits from right to left, then pop them in
+; reading order. Leading spaces erase leftover digits from larger
+; values.
 decimal:
  mov cx,5
  mov bx,10
@@ -625,6 +685,9 @@ delaycc db 0
 %include "CONTROL.INC"
 names:
 %include "NAMES.INC"
+; F0 and F7 delimit each packet. 43h identifies Yamaha, 75h the FB-01,
+; 00h system channel 1 and 18h instrument 1. Keep the three messages
+; contiguous.
 syx db 0f0h,43h,75h,0,18h,1,15,0f7h
  db 0f0h,43h,75h,0,18h,4,3,0f7h
  db 0f0h,43h,75h,0,18h,5

@@ -1,3 +1,6 @@
+; Each entry gives the byte offset of three digits in DEFAULT.INI,
+; followed by the minimum and maximum accepted values. Entry order
+; matches settings in CONFIG.INC.
 layout:
  dw 15
  db 3,7
@@ -171,6 +174,8 @@ layout:
  db 1,8
  dw 841
  db 1,8
+; NASM embeds the file byte for byte. Changing line endings shifts the
+; offsets above. Keep the CRLF pairs even on a Unix build host.
 template:
  incbin "DEFAULT.INI"
 inilen equ $-template
