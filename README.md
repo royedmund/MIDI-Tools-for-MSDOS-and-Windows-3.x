@@ -4,6 +4,36 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
+## MIDI Studio 1.4 for MS-DOS · Development baseline
+
+**[Download FBST14.ZIP](downloads/FBST14.ZIP)** · [NASM source](fbstudio/v14) · [Setup and shortcuts](fbstudio/v14/README.TXT) · [Print the keyboard overlay](fbstudio/v14/FKEYS.PDF)
+
+Extract with folders enabled under `C:\FBPLAYER`. Run `STUDIO` from `C:\FBPLAYER\FB14`. The archive includes STUDIO.COM and SBTEST.COM. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 448 KiB free conventional memory plus DOS overhead.
+
+![MIDI Studio on DOSBox with editor, transport and routing strip](docs/MAIN14.png)
+
+### First session
+
+1. Use **L** to [browse MIDI files](docs/LOAD14.png). Start with the supplied TAKE01.MID diagnostic.
+2. Press **C**, choose the rig below and press **Enter**. **Esc** cancels the draft. The selected rig applies to later imports until exit.
+3. **Space** plays, **K** opens the 16-channel piano roll, **M** monitors channels and **S** stops.
+4. **R** records. **O** overdubs up to 4,096 combined events. Release keys before **S**. **E** opens the [event editor](docs/EDIT14.png). **U** undoes one edit or overdub. **W** saves to the next free numbered MIDI file and clears undo.
+
+| In configuration | Assignment |
+| --- | --- |
+| [D · DUO](docs/DUO14.png) | Yamaha FB-01 for priority FM sounds, SC-55 for channel 10 percussion and remaining parts. Disconnect or mute the GAIA. |
+| [A · TRIO](docs/TRIO14.png) | The startup default adds one GAIA synth part on channel 15. Use the [controller](docs/GAIA14.png) with **4**. |
+
+Use the [Axiom panel](docs/AXIOM14.png) to enable channel 10 pads, playing along, optional remote transport or loop. The Axiom is the sole keyboard. Use **G** for Yamaha voice readback and **V** for parameter pages. The GAIA works as a sound module only. Turn off its GM Parts on the instrument.
+
+**Save synth edits before testing.** Routed playback changes temporary assignments. Stop sets the documented bench defaults. The program cannot recover previous front-panel edits. The [setup guide](fbstudio/v14/README.TXT) covers routing, the optional MIDI merger and file limits.
+
+### Rebuilding
+
+Use `BUILD.BAT` with DOS NASM on the bench. On a modern machine, run `python RELEASE.PY` from `fbstudio/v14` with NASM and Unicorn installed. It builds in a temporary folder, tests the binaries and produces the DOS archive. Ten simulated scenarios, timing and memory-boundary checks passed. DOS NASM produced matching binaries in DOSBox. Physical hardware checks are pending.
+
+[1.3 review branch](https://github.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/tree/studio-1.3-review) · The 0.9 two-module release remains below for comparison.
+
 ## FB Studio 0.9 for DOS
 
 [Download FBST09.ZIP](downloads/FBST09.ZIP) · [Studio source](fbstudio/v09) · [Setup and controls](fbstudio/v09/README.TXT) · [Read the source step by step](docs/SOURCE.md)
@@ -142,3 +172,9 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 | [ZEN Instruments — Resurrecting “C Programming for MIDI”](https://zeninstruments.blogspot.com/2016/07/resurrecting-c-programming-for-midi.html) · [Bisqwit’s MIDI player example](https://bisqwit.iki.fi/jutut/kuvat/programming_examples/midiplay.html) | Further reading on DOS patch editors and MIDI playback supplied during development. |
 
 [royedmund](https://github.com/royedmund) supplied the hardware setup, screen photographs, design feedback and real-machine test results. [OpenAI Codex](https://openai.com/codex/) assisted with code, documentation and emulator tests. The [source guide](docs/SOURCE.md) connects these ideas to the routines in this repository.
+
+### Additional references for 1.4
+
+[Roland SH-01 MIDI Implementation](https://static.roland.com/assets/media/pdf/SH-01_MI.pdf) · [Roland GM Parts instructions](https://support.roland.com/hc/en-us/articles/201973589-GAIA-SH-01-How-to-Turn-Off-the-GM-Parts) · [Build and test tools](fbstudio/v14/README.TXT)
+
+MUSE FBST10 contributed TRIO routing to the 0.9 engine. Google AI Studio 1.2 informed the controller layout, event editor and overdub workflow. The 1.4 baseline adds optional DUO routing, an always-visible status strip and one-step undo.
