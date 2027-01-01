@@ -4,6 +4,22 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
+## FB Studio 1.3 for DOS · Bench review
+
+[FBST13.ZIP](downloads/FBST13.ZIP) · [NASM source](fbstudio/v13) · [Setup and controls](fbstudio/v13/README.TXT) · [Keyboard overlay](fbstudio/v13/FKEYS.PDF)
+
+Extract into `C:\FBPLAYER` with folders enabled, then run `STUDIO` from `C:\FBPLAYER\FB13`. This real-mode build requires a 386 or later and 448 KiB of conventional memory plus DOS overhead. Keep FB09 installed for comparison. Run `BUILD.BAT` with DOS NASM to rebuild both binaries.
+
+![FB Studio 1.3 editor and transport](docs/MAIN13.png)
+
+**L** opens the drive and folder browser. **C** checks TRIO assignments before playback. The FB-01 gets priority for organs and electric pianos within eight notes. The SC-55 covers drums on channel 10 and remaining parts. One source uses the GAIA on channel 15. **K** shows the instrument roll and **M** shows channel activity.
+
+**A** opens [Axiom settings](docs/AXIOM13.png) for pad separation, playing along, optional remote transport and loop. **E** opens the [event editor](docs/EDIT13.png). **O** starts overdub and **S** merges up to 4,096 combined events. **W** creates a fresh numbered MIDI file. The [GAIA controller](docs/GAIA13.png) opens with **4** or **V** then **4**. The Axiom remains the sole keyboard.
+
+Save module edits before testing. TRIO changes temporary settings and stops at the documented bench configuration. Use SC-55 ID 17, Yamaha system 1 and live channel 16, GAIA channel 15 with GM Parts off. GAIA preview sends mute SC-55 part 15. No automatic GM2 suppression is sent to the GAIA. Read the setup notes before using FILE CH.
+
+The supplied MUSE FBST10 builds on 0.9 and contributes TRIO routing. Google AI Studio 1.2 inspired the new controls and event editing. The DOS NASM rebuild matched the host binaries. Nine simulated scenarios and the timing checks passed. Hardware verification is pending.
+
 ## FB Studio 0.9 for DOS
 
 [Download FBST09.ZIP](downloads/FBST09.ZIP) · [Studio source](fbstudio/v09) · [Setup and controls](fbstudio/v09/README.TXT) · [Read the source step by step](docs/SOURCE.md)
@@ -142,3 +158,7 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 | [ZEN Instruments — Resurrecting “C Programming for MIDI”](https://zeninstruments.blogspot.com/2016/07/resurrecting-c-programming-for-midi.html) · [Bisqwit’s MIDI player example](https://bisqwit.iki.fi/jutut/kuvat/programming_examples/midiplay.html) | Further reading on DOS patch editors and MIDI playback supplied during development. |
 
 [royedmund](https://github.com/royedmund) supplied the hardware setup, screen photographs, design feedback and real-machine test results. [OpenAI Codex](https://openai.com/codex/) assisted with code, documentation and emulator tests. The [source guide](docs/SOURCE.md) connects these ideas to the routines in this repository.
+
+### Additional references for 1.3
+
+[Roland SH-01 MIDI Implementation](https://static.roland.com/assets/media/pdf/SH-01_MI.pdf) · [Roland GM Parts instructions](https://support.roland.com/hc/en-us/articles/201973589-GAIA-SH-01-How-to-Turn-Off-the-GM-Parts) · [Build and test tools](fbstudio/v13/README.TXT)
