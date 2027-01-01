@@ -65,3 +65,41 @@ The live test was on Windows 3.11 with the Creative Sound Blaster 2.0 Wave and M
 We used DOS Cakewalk converters to create the WRKs and DOSBox MIDI captures to check test playback. The emulated interface does not establish native DOS support for the physical Sound Blaster. The bench confirmed the input-filter fix in the open Windows project. The corrected files and individual voices still need a full hardware retest.
 
 [Build and verification notes](docs/BUILD.md) explain the input mask and the scope of the fix. This repository contains original setup projects and diagnostic notes. Bring your own Cakewalk installation.
+
+## Tools, references and acknowledgements
+
+Thanks to the authors, maintainers and archivists who made these tools, manuals and examples available. The ready-to-run DOS releases include compiled programs. The development tools below are for rebuilding or testing them.
+
+### Build and test tools
+
+| Tool | How we used it |
+| --- | --- |
+| [NASM](https://www.nasm.us/) | Assembles the 16-bit DOS programs into `.COM` files. See the [Studio build instructions](fbstudio/v05/README.TXT). |
+| [Python 3](https://www.python.org/) | Generates the text screens, builds the Cakewalk kit and runs the automated tests. |
+| [Unicorn Engine](https://www.unicorn-engine.org/) | Runs the assembled DOS code against a simulated Sound Blaster DSP, timer, keyboard, mouse and file system in [TEST.PY](fbstudio/v05/TEST.PY). |
+| [DOSBox](https://www.dosbox.com/) | Checks the text interface, file browser and MIDI playback in a DOS environment. |
+| [Mido](https://mido.readthedocs.io/) | Provides an independent reading of MIDI files for comparing the order and contents of Studio’s outgoing messages. |
+| Cakewalk Professional and the DOS ASC2CAKE converter | ASC2CAKE converts the [ASC sources](src/README.md) into WRK projects for playback and MIDI Thru testing. The [kit build guide](docs/BUILD.md) explains which files to supply. |
+| [GCC](https://gcc.gnu.org/) | Checks the Windows C source for syntax errors using compatibility headers. The [Win16 build scripts](fbkeys/v10/README.TXT) target Microsoft Visual C++ 1.52c or Borland C++ 3.1. A native Windows build remains untested. |
+
+### Hardware manuals and technical references
+
+- **Yamaha FB-01** — The [owner’s manual](https://www.opl3.com/wp-content/uploads/2018/11/FB01E.pdf) lists the factory voices on printed page 7 and describes MIDI messages and data layouts on pages 46–57. See also the [service manual](https://www.opl3.com/wp-content/uploads/2018/11/FB-01_SERVICE_MANUAL.pdf) and [Llama Music’s FB-01 resources](https://llamamusic.com/fb01/index.html).
+- **Roland Sound Canvas SC-55** — The [owner’s manual and MIDI implementation](https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf#page=74) are useful alongside the [two-module routing and SysEx notes](docs/PAIR.TXT).
+- **M-Audio Axiom** — The [Axiom user guide](https://c3.zzounds.com/media/060801_Axiom_UG_EN01-20606b7f16e96880597bb2c1076ad0a1.pdf) covers controller assignments. The [Bitwig Axiom 25 script](https://github.com/phaethon/bitwig-axiom/blob/5fe28ba34b214394235b98a35ca868b3cb1cca31/axiom25.control.js) helped explain relative encoder values around 64.
+- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v05/SB.INC).
+- **Windows 3.1x** — The [Windows 3.1 SDK archive at PCjs](https://www.pcjs.org/software/pcx86/sdk/windows/3.10/) and [Eric’s Windows 3.x resources](https://ericexperiment.com/windows3x) provide background for the Windows edition of FB Keys.
+
+### Projects and examples that informed the design
+
+| Project | What it contributed |
+| --- | --- |
+| [picoMIDI](https://github.com/royedmund/picoMIDI) | A starting point for the compact screen layouts, keyboard shortcuts and hardware routing workflow. |
+| [DOSMid by Mateusz Viste](https://mateusz.fr/dosmid/) · [Tronix286 DOSMID source](https://github.com/Tronix286/DOSMID) | The main reference for showing MIDI channels, program names and live activity together on one DOS text screen. |
+| [FB01 Sound Editor by Frederic Meslin](https://sourceforge.net/projects/fb01editor/) | The editor manual helped clarify FM parameter ranges and the MIDI return connection needed to receive Yamaha dumps. |
+| [FB01-CC2Sysex](https://github.com/MusicallyInspired/FB01-CC2Sysex) | An example of translating MIDI controller movements into Yamaha parameter changes. |
+| [Midi2SAA](https://github.com/esc2dos/Midi2SAA-M2SPCT) · [SoftMPU](https://github.com/bjt42/softmpu) · [QB40 Sound Blaster examples](https://github.com/qb40/sound-blaster) | Examples of DOS MIDI input, interface compatibility and direct Sound Blaster programming. Studio uses the SB 2.0 DSP’s polling UART for external MIDI. |
+| [MIDI Compozer](https://github.com/jhump/midi-compozer) | A period DOS sequencer to study for keyboard handling, timer callbacks and memory management. |
+| [ZEN Instruments — Resurrecting “C Programming for MIDI”](https://zeninstruments.blogspot.com/2016/07/resurrecting-c-programming-for-midi.html) · [Bisqwit’s MIDI player example](https://bisqwit.iki.fi/jutut/kuvat/programming_examples/midiplay.html) | Further reading on DOS patch editors and MIDI playback supplied during development. |
+
+[royedmund](https://github.com/royedmund) supplied the hardware setup, screen photographs, design feedback and real-machine test results. [OpenAI Codex](https://openai.com/codex/) assisted with code, documentation and emulator tests. The [source guide](docs/SOURCE.md) connects these ideas to the routines in this repository.
