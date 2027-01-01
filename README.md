@@ -4,6 +4,10 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
+## Standalone FB Keys
+
+[Player notes and source](fbkeys/) · [DOS 1.2 ZIP](downloads/FBKEYS12.ZIP) · [DOS 1.0 and Windows 3.1 source ZIP](downloads/FBKEYS11.ZIP)
+
 ## Play the Yamaha from the Axiom
 
 1. Connect Axiom MIDI OUT to the Sound Blaster adaptor's MIDI IN. Connect adaptor OUT to SC-55 IN, then SC-55 THRU to FB-01 IN. For Yamaha alone, connect adaptor OUT directly to FB-01 IN. Monitor the Yamaha audio output separately.

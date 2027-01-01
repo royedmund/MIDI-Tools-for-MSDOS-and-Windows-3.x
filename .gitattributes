@@ -4,3 +4,6 @@
 *.SYX binary
 *.ZIP binary
 *.WRK binary
+*.INI binary
+*.COM binary
+*.BAT text eol=crlf
