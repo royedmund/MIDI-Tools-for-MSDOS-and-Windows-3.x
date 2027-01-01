@@ -4,13 +4,17 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 **[Download FB01KIT.ZIP](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FB01KIT.ZIP)** · [Two-module test and SysEx details](docs/PAIR.TXT) · [Source files](src)
 
-## FB Studio 0.4 for DOS
+## FB Studio 0.5 for DOS
 
-[Download FBST04.ZIP](downloads/FBST04.ZIP) · [Studio source](fbstudio/v04) · [Setup and controls](fbstudio/v04/README.TXT) · [Read the source step by step](docs/SOURCE.md)
+[Download FBST05.ZIP](downloads/FBST05.ZIP) · [Studio source](fbstudio/v05) · [Setup and controls](fbstudio/v05/README.TXT) · [Read the source step by step](docs/SOURCE.md)
 
-Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB04`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
+Extract with folders enabled under `C:\FBPLAYER`. Start `STUDIO` from `C:\FBPLAYER\FB05`. **L** browses MIDI files, **Space** plays, **R** records, **S** stops and **W** saves to a free slot in the launch directory. **V** opens the read-only Yamaha viewer. Press **V** again to return.
 
-Studio merges supported format 0 and 1 files onto one note channel. The 0.4 browser and importer have been tested in emulation. The earlier 0.2 bench tests confirmed recording, reload, playback and FB-01 voice reception. Use the return cable from the Yamaha for voice reads and reconnect the Axiom for live playing.
+**M** opens the 16-channel monitor during playback. Press **M** again to return. **8** switches between MIDI channels and the eight FB-01 parts from the latest **V** configuration read. The GM labels describe program messages. Yamaha names reflect the last snapshot.
+
+Standard MIDI files now keep their channels and program changes. For a Yamaha listening only on channel 16, select **NOTE CH 016** and use **F** while stopped to switch to single-channel playback. Imports support SMF 0 and 1 with PPQN timing, up to 64 tracks, 65,534 bytes and 16,384 events. Allow 448 KiB of conventional memory. Live recording still holds 4,096 events.
+
+The 0.5 tests cover emulated DSP output and DOSBox display. Physical hardware testing remains open. [Previous Studio 0.4](downloads/FBST04.ZIP) remains available.
 
 ## Standalone FB Keys
 
