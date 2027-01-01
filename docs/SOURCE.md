@@ -9,23 +9,23 @@ Start with the action you can see or hear. The names in backticks are labels you
 | Understand the six calibration samples | [MONITOR.INC](../fbkeys/v14/MONITOR.INC) | `capture`, `advance`, `accept` |
 | Save a controller assignment | [CONFIG.INC](../fbkeys/v14/CONFIG.INC) | `saveini` and `loadini` |
 | See how Windows receives MIDI | [FBWIN.C](../fbkeys/v10/WIN31/FBWIN.C) | `MainDlg`, `MM_MIM_DATA`, `route` |
-| Follow the Studio timer and keyboard | [STUDIO.ASM](../fbstudio/v07/STUDIO.ASM) | `timer`, `main`, `action`, `cleanup` |
-| Record and replay a note | [TAKE.INC](../fbstudio/v07/TAKE.INC) | `parse`, `emit`, `transport` |
-| Choose and import a file | [BROWSER.INC](../fbstudio/v07/BROWSER.INC) and [SMF.INC](../fbstudio/v07/SMF.INC) | `bscan`, `benter`, `importmid`, `mcommit` |
-| Follow a channel or Yamaha part | [MONITOR.INC](../fbstudio/v07/MONITOR.INC) | `observe`, `mrows`, `releaseall` |
-| Choose modules and edit routes | [ROUTE.INC](../fbstudio/v07/ROUTE.INC) and [CONFIG.INC](../fbstudio/v07/CONFIG.INC) | `autoplan`, `cadjust`, `dualstart`, `dualemit`, `dualend` |
-| Display the piano roll | [ROLL.INC](../fbstudio/v07/ROLL.INC) | `rpair`, `rtime`, `rnotes`, `rtick` |
-| Save a performance | [DISK.INC](../fbstudio/v07/DISK.INC) | `namefile`, `save` |
-| Read or edit a voice | [FB01.INC](../fbstudio/v07/FB01.INC) | `getvoice`, `dump`, `edit`, `export` |
-| Inspect settings without changing the editor | [VIEW.INC](../fbstudio/v07/VIEW.INC) | `openview`, `vdump`, `vclose` |
+| Follow the Studio timer and keyboard | [STUDIO.ASM](../fbstudio/v08/STUDIO.ASM) | `timer`, `main`, `action`, `cleanup` |
+| Record and replay a note | [TAKE.INC](../fbstudio/v08/TAKE.INC) | `parse`, `emit`, `transport` |
+| Choose and import a file | [BROWSER.INC](../fbstudio/v08/BROWSER.INC) and [SMF.INC](../fbstudio/v08/SMF.INC) | `bscan`, `benter`, `importmid`, `mcommit` |
+| Follow a channel or Yamaha part | [MONITOR.INC](../fbstudio/v08/MONITOR.INC) | `observe`, `mrows`, `releaseall` |
+| Choose modules and edit routes | [ROUTE.INC](../fbstudio/v08/ROUTE.INC) and [CONFIG.INC](../fbstudio/v08/CONFIG.INC) | `autoplan`, `cadjust`, `dualstart`, `dualemit`, `dualend` |
+| Display the piano roll | [ROLL.INC](../fbstudio/v08/ROLL.INC) | `rpair`, `rtime`, `rnotes`, `rtick` |
+| Save a performance | [DISK.INC](../fbstudio/v08/DISK.INC) | `namefile`, `save` |
+| Read or edit a voice | [FB01.INC](../fbstudio/v08/FB01.INC) | `getvoice`, `dump`, `edit`, `export` |
+| Inspect settings without changing the editor | [VIEW.INC](../fbstudio/v08/VIEW.INC) | `openview`, `vdump`, `vclose` |
 | Rebuild the Cakewalk kit | [Project files](../src/README.md) and [build.py](../build.py) | `project` checks each WRK before `build` packages it |
 
 ## Follow one note from the Axiom
 
 Suppose the monitor shows **92 3C 64**. These are hexadecimal bytes. The 9 means Note On. The 2 means channel 3 because MIDI starts counting at zero. The remaining bytes mean note 60 and velocity 100.
 
-1. [SB.INC](../fbstudio/v07/SB.INC) reads one byte when the Sound Blaster reports data available. [INPUT.INC](../fbstudio/v07/INPUT.INC) holds it until the main loop can process it.
-2. In [TAKE.INC](../fbstudio/v07/TAKE.INC), `parse` remembers the command and collects the data bytes. This also handles running status, where the keyboard sends another pair without repeating 92.
+1. [SB.INC](../fbstudio/v08/SB.INC) reads one byte when the Sound Blaster reports data available. [INPUT.INC](../fbstudio/v08/INPUT.INC) holds it until the main loop can process it.
+2. In [TAKE.INC](../fbstudio/v08/TAKE.INC), `parse` remembers the command and collects the data bytes. This also handles running status, where the keyboard sends another pair without repeating 92.
 3. The input display keeps the original channel. With Note CH set to 16, the Yamaha receives **9F 3C 64**. The low nibble F is decimal 15, the wire value for channel 16.
 4. In record mode the same message occupies eight bytes in memory. Four bytes hold elapsed milliseconds, then three hold the MIDI message. One padding byte lets exactly 8,192 records fit each 64 KiB segment. When you press W, Studio converts elapsed times into delays between events.
 5. A matching **92 3C 00** releases the note. P also releases sustain, sends explicit releases for held pitches and centres the pitch wheel.
@@ -43,16 +43,17 @@ If T sounds but the keyboard is silent, watch **RX bytes** first. A stationary c
 
 | Change | Edit | Check afterwards |
 | --- | --- | --- |
-| Studio labels and mouse targets | [LAYOUT.PY](../fbstudio/v07/LAYOUT.PY) and [UI.INC](../fbstudio/v07/UI.INC) | Regenerate PANEL.BIN and PANEL.INC. Check the keyboard and mouse reach the same command. |
-| Viewer pages | [VIEW.PY](../fbstudio/v07/VIEW.PY) and [VIEW.INC](../fbstudio/v07/VIEW.INC) | Regenerate MAPS.INC and PAGE0.BIN through PAGE2.BIN. Check that missing replies show dashes. |
+| Studio labels and mouse targets | [LAYOUT.PY](../fbstudio/v08/LAYOUT.PY) and [UI.INC](../fbstudio/v08/UI.INC) | Regenerate PANEL.BIN and PANEL.INC. Check the keyboard and mouse reach the same command. |
+| Function keys | [FKEYS.INC](../fbstudio/v08/FKEYS.INC), [LAYOUT.PY](../fbstudio/v08/LAYOUT.PY) and [OVERLAY.PY](../fbstudio/v08/OVERLAY.PY) | Rebuild FKEYS.BIN and FKEYS.PDF. Check the clickable guide and printed order agree. |
+| Viewer pages | [VIEW.PY](../fbstudio/v08/VIEW.PY) and [VIEW.INC](../fbstudio/v08/VIEW.INC) | Regenerate MAPS.INC and PAGE0.BIN through PAGE2.BIN. Check that missing replies show dashes. |
 | FB Keys saved assignments | The working FBKEYS.INI created by W | Keep three digits per value. DEFAULT.INI is embedded at build time and [LAYOUT.INC](../fbkeys/v14/LAYOUT.INC) depends on byte offsets. |
 | Win16 buttons | [FBWIN.RC](../fbkeys/v10/WIN31/FBWIN.RC) and [FBWIN.C](../fbkeys/v10/WIN31/FBWIN.C) | Match each numeric ID to its WM_COMMAND handler. The Windows build uses the multimedia driver. |
 
 Run each edition's build and test commands from its own folder. Python and Unicorn are host tools. Copy the compiled programs and any wanted MIDI files to the DOS machine. Keep personal recordings and INI backups outside a clean build directory. MAKEDEMO.PY writes TAKE01.MID, so run it only in a scratch directory.
 
-[FB Studio build and controls](../fbstudio/v07/README.TXT) · [FB Keys setup](../fbkeys/v14/README.TXT) · [Cakewalk conversion](BUILD.md)
+[FB Studio build and controls](../fbstudio/v08/README.TXT) · [FB Keys setup](../fbkeys/v14/README.TXT) · [Cakewalk conversion](BUILD.md)
 
-## How Studio 0.7 loads a large song
+## How Studio 0.8 loads a large song
 
 1. The first 64 KiB contains the program and stack. The next two segments hold file bytes and the folder list. Two 128 KiB banks follow. The startup check verifies DOS has allocated the full 448 KiB.
 2. In SMF.INC, each track keeps a cursor and running status. The importer selects the earliest next tick and carries fractional time across tempo changes. When the staging offset wraps at event 8,192, ES advances by 1000h paragraphs.
@@ -62,7 +63,7 @@ Run each edition's build and test commands from its own folder. Python and Unico
 
 ## How Studio shares one MIDI cable
 
-The SC-55 THRU port passes the same messages to the Yamaha. Studio keeps one owner for each output channel to avoid doubled notes. In [ROUTE.INC](../fbstudio/v07/ROUTE.INC), each row of `matches` is a sequence of four-byte choices. For example, `17,7,1,1` maps GM drawbar organ (17 on screen, 16 on the wire) to bank 7 voice 1, JOrgan1, with first priority. To change a preference, check the [GM names](../fbstudio/v07/GM.INC) and [Yamaha ROM list](../fbstudio/v07/ROM.INC), edit the tuple and rebuild.
+The SC-55 THRU port passes the same messages to the Yamaha. Studio keeps one owner for each output channel to avoid doubled notes. In [ROUTE.INC](../fbstudio/v08/ROUTE.INC), each row of `matches` is a sequence of four-byte choices. For example, `17,7,1,1` maps GM drawbar organ (17 on screen, 16 on the wire) to bank 7 voice 1, JOrgan1, with first priority. To change a preference, check the [GM names](../fbstudio/v08/GM.INC) and [Yamaha ROM list](../fbstudio/v08/ROM.INC), edit the tuple and rebuild.
 
 - **autoplan** counts simultaneous keys and allocates whole parts, in priority order. **reindex** calculates the remaining notes and reverse lookup from output channel to source.
 - **dualstart** releases the old allocations before assigning Yamaha parts. It sets Roland part 10 to rhythm map 1 and disables Roland reception for Yamaha channels. The [SC-55 manual, pages 79–80](https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf#page=79) explains why part 10 uses address block zero. The [FB-01 manual, pages 47–52](https://www.opl3.com/wp-content/uploads/2018/11/FB01E.pdf) covers Yamaha instrument addresses and data.
@@ -72,9 +73,15 @@ The SC-55 THRU port passes the same messages to the Yamaha. Studio keeps one own
 
 ## How K draws the piano roll
 
-[ROLL.INC](../fbstudio/v07/ROLL.INC) uses the lower 32 KiB of the directory segment for 16,384 release indexes. The browser occupies the upper half. A successful import builds the index, and recording adds entries as messages arrive. Cancelling a load preserves the old index.
+[ROLL.INC](../fbstudio/v08/ROLL.INC) uses the lower 32 KiB of the directory segment for 16,384 release indexes. The browser occupies the upper half. A successful import builds the index, and recording adds entries as messages arrive. Cancelling a load preserves the old index.
 
 - `rpair` matches events by source channel and key. The release index is one-based so zero can mean a key still held. A second attack on that key ends the previous bar.
 - `rnotes` clips bars to 70 time cells and 19 pitch rows. It remembers the earliest overlapping event before filtering, so a carried note remains available when the user changes channels.
 - `rtime` uses the transport clock. Between page changes, playback repaints only the old and new cursor columns. The roll reads the event banks directly to leave the transport's current event untouched.
 - `TEST.PY` checks screen transitions, live recording, mouse entry and exit, a bar that spans two pages and a release exactly on the page boundary.
+
+## How the keyboard guide works
+
+The main loop polls the keyboard without waiting for a key. In FKEYS.INC, `fread` checks BIOS data byte 0040:0096 bit 4. Enhanced keyboards use INT 16h functions 11h and 10h to retain F11 and F12. Other keyboards keep functions 01h and 00h. The letter shortcuts remain available.
+
+The mouse and keyboard share `fdispatch`. The guide pauses only screen refresh. Closing it rebuilds the calling screen from current data. The browser and Configuration intercept their own keys so that refreshing a directory cannot start playback and a preset save cannot write a MIDI take.

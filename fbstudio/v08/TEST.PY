@@ -1,0 +1,322 @@
+"""Run with Python 3 and Unicorn 2. A virtual DSP and DOS file API."""
+from pathlib import Path
+from unicorn import *
+from unicorn.x86_const import *
+from collections import deque
+import re
+app=Path(__file__).with_name('STUDIO.COM').read_bytes()
+# Load the real COM into a virtual DOS address space. Simulate I/O in
+# Python so these tests do not need an attached synth or sound card.
+def verify(base,multi=False,fold=False,duo=False,roll=False,fkeys=False):
+ u=Uc(UC_ARCH_X86,UC_MODE_16)
+ u.mem_map(0,1048576)
+ u.mem_write(0x10100,app)
+ for reg in (UC_X86_REG_CS,UC_X86_REG_DS,UC_X86_REG_ES,UC_X86_REG_SS):u.reg_write(reg,0x1000)
+ R=u.reg_read;W=u.reg_write
+ W(UC_X86_REG_SP,65534)
+ u.mem_write(0x10002,b'\0\x90')
+ u.mem_write(0x1002c,b'\0\x30')
+ u.mem_write(0x30000,b'PATH=X\0BLASTER=A%03X I5 D1 T3\0\0'%base)
+ u.mem_write(0xcc,b'\1\0\0\0')
+ data=deque();tx=[];uart=False;t=0;mouse=0;disk=[];done=[]
+ def read(u,p,size,arg):
+  if p==base+14:return 128 if data else 0
+  if p==base+10:return data.popleft()
+  assert p in (base+6,base+12)
+  return 0
+ # Model the DSP reset reply and version before switching to MIDI. Save
+ # every outgoing byte for the assertions after exit.
+ def write(u,p,size,v,arg):
+  nonlocal uart
+  if p in (64,67):return
+  if p==base+6:
+   if not v:
+    data.clear();data.append(170);uart=False
+  elif p==base+12:
+   if uart:tx.append(v)
+   elif v==225:data.extend([2,1])
+   elif v==52:uart=True
+   else:raise AssertionError(v)
+  else:raise AssertionError(p)
+ def flag(mask,on):
+  f=R(UC_X86_REG_EFLAGS);W(UC_X86_REG_EFLAGS,f|mask if on else f&~mask)
+ def display():return bytes(u.mem_read(0xb8000,4000))[::2]
+ voice=b'BENCH  '+bytes(5)+bytes([0xd2])+bytes(51)
+ nibbles=bytes(n for b in voice for n in (b&15,b>>4))
+ packet=bytes.fromhex('F04375000800000100')+nibbles+bytes([-sum(nibbles)&127,247])
+ # Synthetic data with a distinct voice, negative transpose and part config
+ sample=bytearray(64)
+ sample[:16]=b'EPiano1'+bytes([0,205,128,0,120,194,48,64,244])
+ for j,l in enumerate([62,43,35,20]):sample[16+8*j:24+8*j]=bytes([l,128,0,129,31,28,4,8])
+ pairs=bytes(n for b in sample for n in (b&15,b>>4))
+ vp=bytes.fromhex('F04375000800000100')+pairs+bytes([-sum(pairs)&127,247])
+ cfg=b'BENCH 01'+bytes([1,80,2,3,2,0])+bytes(18)+b''.join(bytes([1,15-i,127,0,3,i,64,2,110,64,1,0,2,0,i%5,0]) for i in range(8))
+ cp=bytes.fromhex('F04375000001000120')+cfg+bytes([-sum(cfg)&127,247])
+ actions=deque([(30,'g'),(40,packet[:-2]+bytes([1,247])),(210,b'\xf0'+bytes(160)+b'\xf7'),(400,packet),(600,1),(650,0),(700,'r'),(750,bytes.fromhex('923c f8 50 3e51 d230 b20145')),(1100,bytes.fromhex('923c00 3e00')),(1200,4),(1250,0),(1300,'w'),(1400,'r'),(1500,'s'),(1570,'l'),(1620,chr(13)),(1700,' '),(1800,'m'),(2030,'m'),(2300,'x'),(2400,'i'),(2450,bytes.fromhex('f8 91 35 7f 35 00')),(2550,'s'),(2650,bytes.fromhex('91 36 7e 36 00')),(2720,'l'),(2770,chr(13)),(2860,chr(27)),(2900,'v'),(2940,vp),(3110,cp[:-2]+bytes([(cp[-2]+1)&127,247])),(3340,cp),(3600,'2'),(3700,'3'),(3800,'v'),(3840,'m'),(3870,'8'),(3900,'8'),(3930,'m'),(4000,1),(4050,0),(4100,2),(4150,0),(4200,'v'),(7450,chr(27)),(7550,3+256)])
+ if multi:
+  # Exercise FILE and NOTE modes after the DUO default on standard files.
+  actions.insert(next(i for i,e in enumerate(actions) if e[0]==1700),(1650,'f'))
+  if fold:actions.insert(next(i for i,e in enumerate(actions) if e[0]==1700),(1660,'f'))
+  actions=deque((t+2500 if t>=2300 else t,k) for t,k in actions)
+ if base==0x220:
+  actions=deque(sorted([(t,k) for t,k in actions if t not in (1570,1620)]+[(1550,1),(1580,0),(1610,1),(1640,0)]))
+ if duo:
+  # All notes share one start time. The organ and EP take priority
+  # over a six-note acoustic piano. Drum channel 10 stays on Roland.
+  track=bytearray()
+  for ch,pg,keys in [(0,16,2),(1,4,2),(2,0,6),(3,28,1),(9,0,1),(15,33,1)]:
+   track.extend([0,192+ch,pg])
+   for j in range(keys):track.extend([0,144+ch,60+j,64])
+  track.extend(bytes.fromhex('8360833c0000ff2f00'))
+  fixture=bytes.fromhex('4d546864000000060000000101e04d54726b')+len(track).to_bytes(4,'big')+track
+  # Swap 1 and 2, change the first ROM voice, reserve an extra note.
+  # Save, reject an overwrite, reset, recall and reject a bad copy.
+  actions=deque([(30,'l'),(80,chr(13)),(140,'c'),(220,chr(9)),(270,'+'),
+   (320,chr(9)),(360,chr(9)),(400,'+'),(450,chr(9)),(500,'+'),
+   (560,'w'),(630,'w'),(690,'a'),(760,'l'),(840,'l'),(910,chr(13)),
+   (960,'c'),(1010,'a'),(1060,chr(27)),(1120,'m'),(1180,' '),
+   (1450,'8'),(1600,'8'),(2100,chr(27)),(2200,259)])
+ if not duo:
+  # K can be opened while recording. Toggle from the monitor during
+  # playback, then return there without affecting the output stream.
+  extra=[(810,'k'),(1050,chr(27)),(1930,'k'),(1990,'k')]
+  if not multi:
+   extra += [(2130,'k'),(2210,chr(9)),(2265,'k')]
+  actions=deque(sorted(list(actions)+extra))
+ if roll:
+  # A held note straddles seven seconds. Another ends exactly on
+  # that boundary. Use mouse entry, BIOS arrow keys and channel zoom.
+  track=bytes.fromhex('00c01000c11c00903c6000913e50b658813e008374903c0000ff2f00')
+  fixture=bytes.fromhex('4d546864000000060000000101f4'+'4d54726b')+len(track).to_bytes(4,'big')+track
+  actions=deque([(30,'l'),(100,chr(13)),(170,1),(230,0),(300,256+0x4d00),
+                 (420,chr(9)),(530,'+'),(630,256+0x4700),(740,2),(800,0),(920,259)])
+ if fkeys:
+  # Simulate the enhanced keyboard flag and BIOS scan codes, including
+  # enhanced F11 and F12. The first help click selects Test note.
+  u.mem_write(0x496,bytes([16]))
+  def fn(n):
+   scan=0x3a+n if n<=10 else 0x85+n-11
+   return 256+(scan<<8)
+  actions=deque([(40,fn(1)),(130,1),(180,0),(240,fn(12)),(320,fn(7)),
+   (400,bytes.fromhex('913c40')),(460,fn(1)),(600,bytes.fromhex('813c00')),
+   (720,fn(6)),(800,fn(3)),(900,fn(2)),(970,fn(5)),(1060,chr(13)),
+   (1150,fn(4)),(1250,chr(27)),(1320,fn(9)),(1400,fn(10)),(1500,fn(5)),
+   (1620,fn(9)),(1730,fn(6)),(1810,fn(9)),(1900,fn(11)),(2000,fn(11)),
+   (2100,fn(8)),(2200,fn(12)),(2340,259)])
+ key=[]
+ # Advance a synthetic clock at the main loop. Inject timed input, then
+ # read alternating character bytes from the VGA text buffer.
+ def tick(u,a,size,arg):
+  nonlocal t,mouse
+  t+=1
+  u.mem_write(clock,t.to_bytes(4,'little'))
+  if fkeys:
+   checks={100:b'FUNCTION KEYS',215:b'Middle C sent',290:b'Stopped.',
+           380:b'Recording',660:b'FUNCTION KEYS',775:b'Stopped.',
+           860:b'Saved as',1020:b'LOAD MIDI',1110:b'Take loaded',
+           1210:b'MIDI CONFIGURATION',1375:b'MIDI MONITOR',1470:b'PIANO ROLL',
+           1570:b'PLAY',1680:b'MIDI MONITOR',1950:b'READ ONLY',
+           2080:b'EDIT BUFFER',2160:b'Middle C sent',2290:b'Stopped.'}
+   if t in checks:assert checks[t] in display(),(t,display())
+   if actions and t>=actions[0][0]:
+    v=actions.popleft()[1]
+    if isinstance(v,bytes):data.extend(v)
+    elif isinstance(v,str):key.append(ord(v))
+    elif v>255:key.append(v-256)
+    else:mouse=v
+   assert t<2500
+   return
+  if roll:
+   if t==270:assert b'PIANO ROLL' in display() and b'000:00.0' in display()
+   if t==380:
+    assert b'000:07.0' in display()
+    assert display().count(bytes([0xdb]))==5 and bytes([0xde]) not in display()
+   if t==500:assert b'IN 01' in display() and b'JOrgan1' in display()
+   if t==600:assert b'050 ms/cell' in display()
+   if t==700:assert b'000:00.0' in display()
+   if t==880:assert b'PIANO ROLL' not in display() and b'TAKE01.MID' in display()
+   if actions and t>=actions[0][0]:
+    v=actions.popleft()[1]
+    if isinstance(v,str):key.append(ord(v))
+    elif v>255:key.append(v-256)
+    else:mouse=v
+   assert t<1000
+   return
+  if duo:
+   if t in (190,740):
+    assert b'JOrgan1' in display() and b'EPiano1' in display()
+    assert b'006    SC-55' in display() and b'GM drums' in display()
+    assert b'FREE FM NOTES 3' in display()
+   if t==610:assert b'Preset saved' in display()
+   if t==670:assert b'Save failed' in display()
+   if t==755:assert b'reserved for SC-55 percussion' in display()
+   if t==810:assert b'Preset recalled' in display()
+   if t==890:assert b'invalid preset' in display() and b'JOrgan2' in display()
+   if t==1400:assert b'02   FM    JOrgan2' in display() and b'10   SC    GM drums' in display()
+   if t==1530:assert b'01   02    07 02  JOrgan2' in display()
+   if actions and t>=actions[0][0]:
+    v=actions.popleft()[1]
+    key.append(ord(v) if isinstance(v,str) else v-256)
+   assert t<2300
+   return
+  if t==1000:
+   assert b'PIANO ROLL' in display() and b'REC' in display()
+   assert bytes([0xde]) in display()
+  if t==1970:
+   assert b'PIANO ROLL' in display() and b'PLAY' in display()
+  if t==2025:assert b'MIDI MONITOR' in display()
+  if not multi and t==2250:assert b'IN 16' in display()
+  if t==1920:
+   assert b'MIDI MONITOR' in display()
+   if fold:
+    assert b'NOTE CH 16' in display() and b'Clavinet' not in display(),display()
+   elif multi:
+    assert b'Clavinet' in display(),display()
+    assert b'001   060   085' in display(),display()
+  if fold and t==4270:assert bytes.fromhex('9f3c55bf07609f3c009f3c449f3c00') in bytes(tx) and bytes.fromhex('c207') not in bytes(tx)
+  if multi and not fold and t==4270:assert bytes.fromhex('c207923c55b40760923c00923c44923c00') in bytes(tx)
+  if multi and t>=2300 and t<4800:return
+  if t==3310:assert b'BENCH 01' not in display()
+  if t==3550:assert b'EPiano1' in display() and b'-012' in display() and display().count(b'Received')==2
+  if t==3650:assert b'020         035         043         062' in display()
+  if t==3898 and not multi:assert b'UpPiano' in display(),display()
+  if t==3750:assert b'BENCH 01' in display() and b'016    015' in display()
+  if not multi and t in (3970,4180,7510):assert b'BENCH  ' in display() and b'Stopped. Take retained' in display()
+  if t==4080:assert b'READ ONLY' in display()
+  if not multi and t==7430:assert display().count(b'No valid reply')==2
+  if multi and not fold and t==2250:
+   assert bytes.fromhex('c207923c55b40760923c00') in bytes(tx)
+   assert bytes.fromhex('923c44') not in bytes(tx)
+  if t==2520:
+   assert b'RX bytes 00006' in display() and b'Notes 00001' in display(),display()
+  if t==2850:assert b'DOS could not open' in display(),display()
+  if t==390:assert b'LOCAL' in display()
+  if t==580:assert b'BENCH' in display()
+  if t==1370:assert b'Saved as' in display(),display()
+  if multi and t==1670:assert b'EVENTS 0006' in display()
+  if t==1670 and not multi:assert b'Take loaded' in display(),display()
+  if actions and t>=actions[0][0]:
+   v=actions.popleft()[1]
+   if isinstance(v,bytes):data.extend(v)
+   elif isinstance(v,str):key.append(ord(v))
+   elif v>255:key.append(v-256)
+   else:mouse=v
+  assert t<10200
+ dta=[0x10080]
+ # Model BIOS keyboard, time, INT 33h mouse and the DOS file calls. A
+ # missing file tests the return to the browser with the take retained.
+ def intr(u,n,arg):
+  f=R(UC_X86_REG_AH);ax=R(UC_X86_REG_AX)
+  if n==16:return
+  if n==26:W(UC_X86_REG_DX,(R(UC_X86_REG_DX)+1)&65535);return
+  if n==51:
+   if ax==0:W(UC_X86_REG_AX,65535);W(UC_X86_REG_BX,3)
+   if ax==3:
+    if fkeys:
+     W(UC_X86_REG_BX,mouse);W(UC_X86_REG_CX,64*8);W(UC_X86_REG_DX,11*8)
+     return
+    if roll:
+     W(UC_X86_REG_BX,mouse);W(UC_X86_REG_CX,49*8);W(UC_X86_REG_DX,20*8)
+     return
+    # Click the module field in the drum row following Auto.
+    if duo and 737<=t<755:
+     W(UC_X86_REG_BX,1);W(UC_X86_REG_CX,37*8);W(UC_X86_REG_DX,12*8)
+     return
+    if base==0x220 and 1550<=t<=1650:
+     W(UC_X86_REG_BX,mouse);W(UC_X86_REG_CX,54*8 if t<1610 else 8*8);W(UC_X86_REG_DX,18*8 if t<1610 else 4*8)
+     return
+    W(UC_X86_REG_BX,mouse);W(UC_X86_REG_CX,(52 if t>=3900 else 18)*8);W(UC_X86_REG_DX,(24 if t>=3900 else 6)*8)
+   return
+  if n==22:
+   assert f in ((16,17) if fkeys else (0,1))
+   if f in (1,17):flag(64,not key)
+   else:W(UC_X86_REG_AX,key.pop())
+   return
+  assert n==33
+  flag(1,False)
+  addr=R(UC_X86_REG_DS)*16+R(UC_X86_REG_DX)
+  if f==53:W(UC_X86_REG_ES,0);W(UC_X86_REG_BX,1)
+  elif f==25:W(UC_X86_REG_AL,2)
+  elif f==71:u.mem_write(R(UC_X86_REG_DS)*16+R(UC_X86_REG_SI),b'FBPLAYER\\FB08\0')
+  elif f==47:W(UC_X86_REG_ES,0x1000);W(UC_X86_REG_BX,128)
+  elif f==26:dta[0]=addr
+  elif f==78:
+   assert bytes(u.mem_read(addr,21)).split(b'\0')[0]==b'C:\\FBPLAYER\\FB08\\*.*'
+   u.mem_write(dta[0],bytes(30)+b'TAKE01.MID\0\0\0')
+  elif f==79:flag(1,True);W(UC_X86_REG_AX,18)
+  elif duo and f==91 and disk:flag(1,True);W(UC_X86_REG_AX,80)
+  elif f==61 and t>2700:flag(1,True);W(UC_X86_REG_AX,2)
+  elif f in (91,61):W(UC_X86_REG_AX,5)
+  elif f==64:
+   disk.append(bytes(u.mem_read(addr,R(UC_X86_REG_CX))));W(UC_X86_REG_AX,len(disk[0]))
+  elif f==63:
+   if roll:buf=fixture
+   elif duo:
+    buf=fixture if not disk else disk[0]
+    if t>=840:buf=buf[:13]+bytes([1])+buf[14:]  # Yamaha on ch 10 is invalid
+   else:buf=disk[0]
+   if multi:buf=bytes.fromhex('4d546864000000060001000301e04d54726b0000001300ff510307a1208360ff51030f424000ff2f004d54726b0000001700c20700923c5583603c0083603c4483603c0000ff2f004d54726b0000001500ff01046162636400f00201f700b4076000ff2f00')
+   u.mem_write(addr,buf);W(UC_X86_REG_AX,len(buf))
+  elif f==62:pass
+  elif f==76:done.append(ax);u.emu_stop()
+  else:raise AssertionError(f)
+ # The hook finds the main loop by its first instructions. If that code
+ # changes, update the pattern alongside the timer address lookup.
+ main=0x10100+re.search(rb'\x80\x3e..\x00\x0f\x85..\x9c\xfa\xe8..\x72',app,re.S).start()
+ clock=0x10000+int.from_bytes(app.split(b'\x2e\x66\xff\x06')[1][:2],'little')
+ u.hook_add(UC_HOOK_CODE,tick,None,main,main)
+ u.hook_add(UC_HOOK_INTR,intr)
+ u.hook_add(UC_HOOK_INSN,read,None,1,0,UC_X86_INS_IN)
+ u.hook_add(UC_HOOK_INSN,write,None,1,0,UC_X86_INS_OUT)
+ u.emu_start(0x10100,0xfffff,count=5000000)
+ assert dta[0]==0x10080
+ assert done==[0x4c00] and not uart and bytes(u.mem_read(32,4))==bytes(4)
+ # Check the wire bytes rather than relying on the status message
+ # alone. Verify the voice checksum, forwarding and release sequence.
+ out=bytes(tx)
+ if fkeys:
+  assert out.count(bytes.fromhex('9f3c60'))==2
+  assert out.count(bytes.fromhex('9f3c40'))==2
+  assert bytes.fromhex('8f3c00') in out
+  print('F1-F12 PASS - enhanced BIOS, guide click, record, save, reload, playback and panic')
+  return
+ if roll:
+  assert not any(b&0xf0==0x90 for b in out)
+  print('ROLL PASS - mouse, boundary, filter, zoom and return')
+  return
+ if duo:
+  packets=re.findall(rb'\xf0[^\xf7]*\xf7',out)
+  for msg in packets:
+   if msg[1]==65:assert len(msg)==11 and sum(msg[5:-1])%128==0
+  for packet in ('f0437500180101f7','f0437500180406f7','f0437500180501f7',
+                 'f0437500180003f7','f0437500190100f7','f0437500190514f7',
+                 'f041104212401f02100ff7','f043750018010ff7','f0437500180008f7'):
+   assert bytes.fromhex(packet) in packets,packet
+  assert bytes.fromhex('4110421240101501') in out
+  assert bytes.fromhex('4110421240120210') in out
+  assert bytes.fromhex('4110421240120201') in out
+  assert bytes.fromhex('913c40913d40903c40903d40c200') in out
+  assert bytes.fromhex('c900993c40') in out
+  assert bytes.fromhex('813c00') in out and bytes.fromhex('893c00') in out
+  assert len(disk)==1 and disk[0][:4]==b'DUO1'
+  print('DUO PASS - priority, preset validation, channel swap, drums, release and restore')
+  return
+ assert out.endswith(bytes.fromhex("f0437500200100f7bf4000bf7b00ef0040")),out.hex()
+ assert bytes.fromhex('9f357f') not in out and bytes.fromhex('9f367e') in out
+ assert bytes.fromhex('f0437500184c030df7') in out,out.hex()
+ assert out.count(bytes.fromhex('9f3c509f3e51df30bf0145'))==(1 if multi else 2),out.hex()
+ assert disk[0][:4]==b'MThd' and int.from_bytes(disk[0][18:22],'big')==len(disk[0])-22
+ assert len(disk[1])==139 and disk[1][33:35]==bytes([3,13]) and sum(disk[1][9:-1])%128==0
+ print(hex(base),'PASS',disk[0].hex())
+for base in [0x220,0x240]:verify(base)
+
+verify(0x240,True)
+
+# Repeat the multi-track case through the single Yamaha audition channel.
+verify(0x240,True,True)
+
+verify(0x240,duo=True)
+
+verify(0x240,roll=True)
+
+verify(0x240,fkeys=True)
