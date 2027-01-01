@@ -1,5 +1,13 @@
 # MIDI Tools for MS-DOS and Windows 3.x
 
+## MIDI Studio 2.0 for Windows 3.1x · First Win16 preview
+
+**[Download WINST20.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/WINST20.ZIP)** · [Open Watcom source](winstudio/v20) · [Setup, controls and limits](winstudio/v20/README.TXT)
+
+Extract the WIN20 folder and launch WINSTUD.EXE from Windows File Manager. Choose MIDI Out, open TAKE01.MID and press Space. MIDI In enables Axiom recording. Press F1 for controls.
+
+The piano roll and event list share a selection. Playback uses file channels. Live patch selection covers the SC-55, FB-01 and GAIA. Use DOS 1.7 for automatic TRIO routing and FB-01 voice editing. The Win16 executable was cross-built and its file engine tested separately. Windows GUI and MIDI hardware tests are pending.
+
 ## MIDI Studio 1.7 for MS-DOS · Current release
 
 **[Download FBST17.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/FBST17.ZIP)** · [NASM source](fbstudio/v17) · [Setup and shortcuts](fbstudio/v17/README.TXT) · [Print the keyboard overlay](fbstudio/v17/FKEYS.PDF)
