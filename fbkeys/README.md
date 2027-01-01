@@ -4,6 +4,7 @@ Standalone keyboard routing for the Yamaha FB-01. Exit Windows before running th
 
 | Edition | Contents and evidence |
 | --- | --- |
+| [DOS 1.3](v13/README.TXT) | Channel message monitor, guided encoder test, absolute and three relative modes, individual step sizes. DOSBox verified the 1.2 settings upgrade and backup. Hardware confirmation pending. |
 | [DOS 1.2](v12/README.TXT) | 240 factory voices, eight knobs, eight favourite pads and INI settings. DOSBox save and reload tested. Emulated MIDI tests passed. |
 | [DOS 1.0 and Windows source](v10/README.TXT) | The original DOS screen on a Pentium 100 showed channel 3, learned CC26 and 321 sent events. The counter records sends, not acknowledgements from the Yamaha. The Windows edition has build scripts for Visual C++ 1.52c and Borland C++ 3.1. No Win16 binary has been linked or tested. |
 

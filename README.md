@@ -6,6 +6,10 @@ A working MIDI setup for an M-Audio Axiom 25, Creative Sound Blaster 2.0, Roland
 
 ## Standalone FB Keys
 
+**[Download FB Keys 1.3 for DOS](https://raw.githubusercontent.com/royedmund/Cakewalk-for-MSDOS-Windows-3.1x/main/downloads/FBKEYS13.ZIP)** · [Quick start](fbkeys/v13/README.TXT)
+
+Extract into a new directory, exit Windows and run `FBKEYS`. Press **M** to inspect incoming MIDI with forwarding paused. Use **D** on a learned knob to compare its clockwise and anticlockwise values. Press **M** to return and **W** to save.
+
 [Player notes and source](fbkeys/) · [DOS 1.2 ZIP](downloads/FBKEYS12.ZIP) · [DOS 1.0 and Windows 3.1 source ZIP](downloads/FBKEYS11.ZIP)
 
 ## Play the Yamaha from the Axiom
