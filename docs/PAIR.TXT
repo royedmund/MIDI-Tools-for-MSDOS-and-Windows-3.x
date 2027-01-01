@@ -1,0 +1,63 @@
+SC-55 + FB-01   |   Cakewalk Professional 3.01   |   Port 1
+============================================================
+
+Connect Sound Blaster MIDI OUT -> SC-55 MIDI IN. Connect SC-55 MIDI
+THRU -> FB-01 MIDI IN. Monitor the audio from BOTH modules separately
+or via a mixer. MIDI THRU does not carry audio. Start at low volume.
+Leave the Axiom on Sound Blaster IN. No return cable is needed.
+
+In Settings > MIDI Devices select Creative external MIDI out first.
+Use internal clock and keep the SETUP track enabled. Open each WRK
+separately. Press Ctrl+Home then Space. Allow about 14 seconds.
+The banks have Auto Send off. The project sends them during playback.
+You need no separate SYX transfer when the SETUP track is working.
+
+1. CHECK16.WRK tests your current settings with notes only. If the
+   SC-55 still plays on channel 16, expect doubling in this first pass.
+   Listen to each module by itself. A silent FB-01 may have no notes
+   allocated to instrument 1. Check that before changing anything else.
+
+2. SCFBTEST.WRK sends the settings listed below. Note your existing
+   settings first and preserve any unsaved edits. Assumes SC-55 default
+   device ID 17 (hex 10), Part 1 on channel 1, Part 16 on channel 16,
+   SysEx reception enabled, and no other parts assigned to channel 16.
+   FB-01 System Channel 1, instrument 1 active with at least one note,
+   normal note range including MIDI note 48, key receive ALL. Factory
+   configuration 17 Single is suitable but is NOT loaded by this test.
+   Other FB instruments must not also respond to channels 1 or 16.
+
+   Time       Bars      What should sound
+    0-2 s       1       Setup only
+    2-6 s       2-3     Roland Piano 1 alone, four middle C hits
+    6-10 s      4-5     Yamaha Brass alone, four hits one octave lower
+   10-14 s      6-7     Both modules together, four paired hits
+
+   If Roland sounds during bars 4-5, check Part 16 Rx Channel OFF,
+   other part assignments, device ID and GS exclusive reception.
+   If the Yamaha plays piano-track notes, check for another active
+   instrument on channel 1. The system channel can remain at 1.
+   If voices are unchanged, check that SysEx is being transmitted
+   on port 1. Try SCFBTEST.MID in a MIDI player with SysEx enabled.
+   For manual setup, send the first four SYX files listed below in
+   order, pausing between sends. Choose Piano 1 manually on SC-55
+   part 1, then use CHECK16.WRK to repeat without the setup messages.
+
+3. SCBACK.WRK is silent. Play it once to return Roland Part 16 to
+   channel 16 if that was its previous assignment. Alternatively send
+   SC16ON.SYX once. Leave Part 16 OFF for continued use with Yamaha.
+   This is not a full backup or undo. Restore custom sounds, levels
+   and channel settings manually. No reset or memory store is sent.
+
+Messages on playback (hex, individual files in SYSEX):
+SC16OFF.SYX  F0 41 10 42 12 40 1F 02 10 0F F7   Part 16 Rx OFF
+FB16.SYX     F0 43 75 00 18 01 0F F7            Inst 1 RX ch 16
+FBROM3.SYX   F0 43 75 00 18 04 02 F7            Bank 3 (ROM 1)
+FBBRASS.SYX  F0 43 75 00 18 05 00 F7            Voice 1 Brass
+Restore only:
+SC16ON.SYX   F0 41 10 42 12 40 1F 02 0F 10 F7   Part 16 Rx ch 16
+
+The main test also sets Roland bank MSB 0, program 0 and expression
+127. Both channels receive volume 95, sustain off and centre pan.
+These are playing settings. They can affect subsequent projects.
+No dumps are requested. This is a listening test, not a readback.
+

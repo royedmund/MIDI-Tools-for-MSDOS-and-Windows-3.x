@@ -1,0 +1,6 @@
+*.ASC text eol=crlf
+*.TXT text eol=crlf
+*.MID binary
+*.SYX binary
+*.ZIP binary
+*.WRK binary
