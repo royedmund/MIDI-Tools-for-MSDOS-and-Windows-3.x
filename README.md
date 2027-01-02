@@ -4,13 +4,25 @@
 
 Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) · [Review and build notes](STUDIO.md)
 
-**Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
+**Security notice** — Defender blocked the WINST20.ZIP and DOS197.ZIP downloads. The cause remains unresolved. Leave both archives blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
-## DOS Studio 1.97 · Axiom 25 pad setup
+## DOS Studio 1.98 · SC-55 and RD-6
 
-[Source / DOS197.ZIP](downloads/DOS197.ZIP) · [Pad chart and setup](fbstudio/v197/README.TXT) · [F7 screenshot](docs/pads197.png)
+[Source ZIP](downloads/DOS198.ZIP) · [Read the C source](fbstudio/v198/STUDIO.C) · [Setup and controls](fbstudio/v198/README.TXT) · [SHA-256 manifest](fbstudio/v198/MANIFEST.TXT)
 
-Build in a fresh FB197 directory. Stop with **S**, press **F7**, then strike each pad to test the eight shared RD-6 / RD-8 instruments. If the order differs, press **L** and play the bottom row left to right followed by the top row. **Enter** applies the mapping, **W** saves it with the drum project. The Axiom preset stays unchanged. Default pad input and drum output are channel 10. Keep keyboard notes on another channel.
+Build in a fresh FB198 folder with Open Watcom 32-bit DOS. Run `BUILD` then `STUDIO`. The ZIP contains C source, headers, BUILD.BAT and text only.
+
+Connect Axiom 25 OUT → Sound Blaster IN, then Sound Blaster OUT → SC-55 IN and SC-55 THRU → RD-6 IN. Set keys to CH1, pads and RD-6 to CH10. **F7** tests and learns pads. **F2** records keys and mapped pads together. **F3** edits patterns. **F4** toggles the drum loop.
+
+**S, F5, Y** requests a channel 10 split on stock SC-55 device 17, drum Map 1. RD-6 gets notes 36, 39, 40, 42, 45, 46, 50 and 51. SC-55 handles other supported percussion and all 15 melodic channels. Before the split both modules can sound together. **S, F5, Y** again requests defaults. Custom maps cannot be recovered automatically. Bench confirmation pending.
+
+The main DOS build leaves GAIA integration for later and keeps FB-01 allocation outside Studio. Older versions remain archived below.
+
+![DOSBox playback with split requested](docs/studio198.png)
+
+## Earlier builds
+
+[1.97 pad setup](fbstudio/v197/README.TXT) · [F7 screenshot](docs/pads197.png)
 
 ## DOS Studio 1.96 · RD-6 groove library
 
