@@ -31,6 +31,14 @@ Set grid, duration, motif, octave range, accent, velocity and end step. **Tab** 
 
 **Enter** sends just the section on the button. Send each edited lane, the seven performance settings and the on/off switch separately. **Esc** returns to Studio. Edits remain in RAM until exit. MIDI song files do not store them. To keep a sound, use Write on the GAIA. Read again after changing patches. Hardware response still needs bench verification.
 
+## Arpeggiator demos
+
+[Download GAIAARP.ZIP](https://raw.githubusercontent.com/royedmund/MSDOS-MIDI-TOOLS-Roland-GAIA-SH-01/main/downloads/GAIAARP.ZIP) for six original studies and a continuous showcase. The archive contains MIDI files and a text guide only.
+
+For a first listen, turn the GAIA arpeggiator off, choose a synth patch and use **F2 → L → PLAYALL.MID → Space**. The top folder uses channel 1. Use **CH15** instead if the synth receives on channel 15.
+
+To try **F10**, use the matching **CHORDS** folder. Enable Remote Keyboard, turn Soft Thru and Studio Echo off, and set the tempo on the GAIA manually. The included guide lists tempos and suggested motifs. The files send no program changes or SysEx.
+
 ## First take
 
 | Key | Action |
