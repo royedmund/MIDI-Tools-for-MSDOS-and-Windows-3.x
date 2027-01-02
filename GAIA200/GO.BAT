@@ -10,7 +10,7 @@ if errorlevel 1 goto compile
 rem Give the linker the DOS runtime path even with mixed Win16/DOS tools.
 wlink system dos4g libpath %WATCOM%\LIB386\DOS library clib3r.lib name ROWS.EXE file ROWS.OBJ
 if errorlevel 1 goto link
-echo Build OK. Starting GAIA Studio 1.99k.
+echo Build OK. Starting GAIA Studio 2.00.
 ROWS.EXE %1
 goto end
 :noroot

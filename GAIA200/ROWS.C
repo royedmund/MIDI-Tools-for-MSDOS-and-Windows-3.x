@@ -1,4 +1,4 @@
-/* GAIA Studio 1.99k - Roland SH-01 keyboard and Sound Blaster MIDI. */
+/* GAIA Studio 2.00 - Roland SH-01 keyboard and Sound Blaster MIDI. */
 #include <signal.h>
 #include <stdarg.h>
 #include <ctype.h>
@@ -904,8 +904,10 @@ static void inputEvent(int s,int a,int b){
  }
  previewInput(e);put(&layer,e);changed=1;
 }
+#include "PATCH.H"
 static void receiveByte(int b){
  static int state,key=-1;
+ if(reading)patchByte(b);
  if(b>=248)return;
  if(b&128){key=-1;state=b>=240?0:b;return;}
  if(!state)return;
@@ -1507,6 +1509,7 @@ static void studioKey(int a,int d){
 static void command(int a,int d){
  refresh=1;
 
+ if(page){patchKey(a,d);return;}
  if(form){setupKey(a);return;}
  if(picker){selectVoice(a);return;}
  if(a>=5200&&a<5216&&!playing&&!running){int old=focus;focus=a-5200;studioKey('P',1);if(picker)priorFocus=old;return;}
@@ -1531,6 +1534,10 @@ static void command(int a,int d){
  if(bench){
   if(a=='S'||a==27||a==' '){allStop();reportPass();}
   return;
+ }
+ if(a==315||a==324){
+  if(running||playing||capture||testCh>=0){say("Stop playback or recording with S before editing the patch.");return;}
+  learn=0;patchKey(a,d);return;
  }
  if(!drums&&(a==322||a==323)){gaiaPass(a==322?1:2);return;}
  if(a==27){allStop();confirm=1;return;}
@@ -1698,7 +1705,11 @@ static void mixer(void){
  button(194,703,146,'H',monitor,"H Echo %s",monitor?"ON":"OFF");
  button(348,703,154,'Q',quant!=0,"Q Grid %s",quant==1?"1/8":quant==2?"1/16":"OFF");
  if(capture&&arm>=0)text(518,711,9,"REC CH %02d   %.21s   %d notes",arm+1,arm==9?"GM Drums":gm[program[arm]],liveCount);
- else text(518,711,3,"Click row to arm   P Voice   D Details   [ ] Drums");
+ else{
+  button(515,703,145,315,0,"F1 Envelope");
+  button(666,703,148,324,0,"F10 Arpeggio");
+  text(825,711,3,"P Voice  D Details");
+ }
 }
 /* End MIXER.H */
 
@@ -1707,6 +1718,7 @@ static void mixer(void){
    position, command, page turn or recording always gets a full draw. */
 static int cacheOK,prevX,prevY;
 
+#include "PANEL.H"
 static void draw(void){
  int i,j,x,y,first=col&16,val,lit,offset=bar/8*8;
  static char *sound[]={"Wood","Rim","Bell"};
@@ -1728,7 +1740,8 @@ static void draw(void){
   audioSlice();
  }
  box(0,0,1024,42,0);
- text(16,13,5,"GAIA 1.99k");
+ if(page){patchPanel();goto footer;}
+ text(16,13,5,"GAIA 2.00");
  if(!inLibrary&&!browse){
  button(125,5,96,316,!drums,"F2 Studio");button(225,5,96,317,drums,"F3 GM");
  button(553,5,139,319,0,"F5 GM On");
@@ -1871,7 +1884,17 @@ static void mousePoll(void){
  if(mx!=r.w.cx||my!=r.w.dx)refresh=1;
  mx=limit(r.w.cx,8,1015);my=limit(r.w.dx,8,759);
  press=r.w.bx&~buttons;buttons=r.w.bx;
+ if(page&&drag>=0){
+  if(buttons&1){if(refresh)moveNode();return;}
+  drag=-1;
+ }
  if(!press)return;
+ if(page){
+  draw();cacheOK=0;
+  if(picked>=7000&&picked<=7003){envStage=drag=picked-7000;refresh=1;return;}
+  if(picked)command(picked,press&2?-1:1);
+  return;
+ }
  cacheOK=0;
  if(form||picker||confirm||routeAsk){
   if(press&2)command(27,1);
@@ -1912,11 +1935,17 @@ static void palette(void){
 int main(int argc,char **argv){
  int a;unsigned frame=0;union REGS r;
  byteMode=argc==2 && !stricmp(argv[1],"/DSP");
- init();step=-1;
+ init();patchDefaults();step=-1;
  if(!video()){bios(3,0,0,0);puts("Requires banked VESA 105h (1024 x 768 x 256). Check the video BIOS or VESA driver.");return 1;}
  signal(SIGINT,cancel);mouseInit();palette();pit(0x34);connectSB();
  while(!quit&&!failed&&!interrupted){
   service();tickTake();pollMidi();
+  /* Poll continuously during the dump. A VGA redraw can lose MIDI bytes. */
+  if(reading){
+   if(now()-readStart>3500){reading=0;say("Incomplete patch. Check device ID, both DIN cables and SysEx. Local values kept.");}
+   else if(kbhit()){a=getch();if(!a||a==224)getch();else if(a==27)patchKey(27,1);}
+   continue;
+  }
   if(bench&&!online){
    allStop();bench=0;say("MIDI offline. Check Sound Blaster DSP.");refresh=1;
   }
@@ -1929,6 +1958,7 @@ int main(int argc,char **argv){
    continue;
   }
   mousePoll();
+  if(reading)continue;
   if(kbhit()){
    a=getch();if(!a||a==224)a=getch()+256;else if(!form)a=toupper(a);
    cacheOK=0;command(a,1);
@@ -1937,7 +1967,7 @@ int main(int argc,char **argv){
   }
   if(bench==2){draw();continue;}
   }
-  if(refresh&&now()-frame>=25){refresh=0;frame=now();draw();}
+  if(!reading&&refresh&&now()-frame>=25){refresh=0;frame=now();draw();}
  }
  allStop();if(dspReady)reset();pit(0x36);
  if(mouse){memset(&r,0,sizeof r);int386(51,&r,&r);}

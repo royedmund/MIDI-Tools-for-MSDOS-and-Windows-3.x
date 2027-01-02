@@ -5,3 +5,4 @@
 *.INI text eol=crlf
 *.md text eol=lf
 *.ZIP binary
+*.H text eol=crlf

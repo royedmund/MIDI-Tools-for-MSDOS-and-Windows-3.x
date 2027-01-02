@@ -1,9 +1,54 @@
-GAIA Studio 1.99k - Roland SH-01 for MS-DOS
+GAIA Studio 2.00 - Roland SH-01 for MS-DOS
 ==========================================
 Unzip to a new DOS directory. Start your normal Open Watcom 32-bit DOS
 environment with BLASTER set as before. Type GO to compile and run.
 GO /DSP retains the DSP option. Run ROWS after a successful build.
 No compiler, extender or executable is included.
+
+GAIA patch editors
+------------------
+Stop with S, then open F1 Envelope or F10 Arpeggio. Esc returns.
+These pages use the SH-01 temporary synth patch, independent of the
+GM channels. Play the keyboard with Local ON and Studio Echo off.
+Set the synth's own tempo for its internal arpeggiator.
+
+First test
+1. Choose a patch on the GAIA and check its device ID. The ID control
+   starts at 17 (not MIDI channel 17). Use [ and ] to match your unit.
+2. Connect both MIDI directions and press G. Wait for "Patch received".
+   If it times out, check both cables, SysEx reception and device ID.
+   Keep other controllers quiet during the read. The screen pauses
+   for up to 3.5 seconds to avoid missing bytes. Esc cancels.
+3. On F1 choose an audible tone with 1/2/3 and A for amplifier.
+   Note Attack, raise it with PgUp, press Enter and play a key.
+   Restore the old value and press Enter again. F edits filter ADSR.
+4. On F10 press Up from Grid to select Switch. If off, press +.
+   Enter sends the switch alone. Hold a chord on the GAIA. Choose
+   Grid or Motif, change with Left/Right, then Enter sends all seven
+   common settings. Turn Switch off and send again when finished.
+
+F1 - graphical envelope
+Drag A, D or R sideways for time and S up or down for level. The graph
+shows relative control values, not seconds or the exact synth curve.
+Tab selects stages. Use +/- or arrows for fine steps, PgUp/Dn for 10.
+Enter sends all four values for just this tone and envelope.
+
+F10 - arpeggiator
+Choose a field with Up/Down. Left/right mouse buttons increase/decrease.
+Octaves span -3 through +3. Velocity 0 means REAL. End Step is 1..32.
+Tab selects the 16 x 32 pattern. Arrows navigate, Space toggles 0/100,
+Del clears, +/- and PgUp/Dn adjust. Click the left column to edit the
+original MIDI note. Values are raw SH-01 data, 0..128. Red marks 128.
+Steps past End Step remain stored. Enter sends the selected lane's
+original note and all 32 steps. Repeat for each changed lane.
+The pattern, common settings and switch are separate sends.
+
+Read before editing. Startup values are examples, not a device dump.
+G replaces both pages after a successful read. Read again after changing
+patches. A send reports MIDI transmission, not device acceptance.
+Local edits survive screen changes only. W saves music, not synth edits.
+Use the instrument's own Write procedure to keep a patch permanently.
+Studio sends no user-memory writes. No MIDI clock is generated here.
 
 Recording on a selected row
 ---------------------------
