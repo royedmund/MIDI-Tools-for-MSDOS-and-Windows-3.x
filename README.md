@@ -6,11 +6,11 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Security software blocked WINST20.ZIP, DOS197.ZIP and DOS199A.ZIP. The cause remains unresolved. Leave all three blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
-## DOS Studio 1.99b · Percussion routing source review
+## DOS Studio 1.99b · Percussion routing
 
-[Source for review](fbstudio/v199b) · [Routing logic](fbstudio/v199b/SC55.H) · [Regression tests](fbstudio/v199b/CHECK.C)
+[DOS199B.ZIP](downloads/DOS199B.ZIP) · [Source](fbstudio/v199b) · [Routing logic](fbstudio/v199b/SC55.H) · [Regression tests](fbstudio/v199b/CHECK.C)
 
-Distribution of new DOS ZIPs is paused pending review of a reported security alert on DOS199A.ZIP. The routing change is available for code review. No new binary or archive is included.
+Extract the FB199B folder and run `BUILD` then `STUDIO.EXE` with Open Watcom for DOS. The archive contains only C source, headers, BUILD.BAT, README.TXT and MANIFEST.TXT. The earlier security alerts remain unresolved. Leave flagged files blocked.
 
 **Both** means unfiltered channel 10. The SC-55 file mode (**F5, G**) now prefers a completely unused channel and can also borrow a channel containing only recognised setup messages in the first two seconds. Any note anywhere in the song rules that channel out. The borrowed channel's setup is suppressed on the wire while its original events remain in the take. File channel 10 is redirected to SC-55 Part 10. Pads and patterns continue to reach the RD-6 on channel 10. **S, F5, Y** requests stock channel assignments. Custom setups cannot be restored automatically. Physical confirmation pending.
 

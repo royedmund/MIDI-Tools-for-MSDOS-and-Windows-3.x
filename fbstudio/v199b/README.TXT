@@ -1,7 +1,7 @@
 MIDI STUDIO 1.99b   /   MS-DOS 6.22   /   Graphical Studio
 ============================================================
-Source review only. ZIP distribution is paused pending security review.
-The previous build used STUDIO.EXE and PREVIEW.EXE for compatibility.
+Extract FB199B to C:\FB199B. In that folder type BUILD then STUDIO.EXE.
+BUILD.BAT creates STUDIO.EXE and PREVIEW.EXE locally with Open Watcom.
 Both names open the same 1024 x 768 graphical Studio. Type STUDIO.EXE
 in full to avoid launching an older STUDIO.COM. Keep older builds in
 their own folders. Copy your MID, SMF and R19 files as needed.
