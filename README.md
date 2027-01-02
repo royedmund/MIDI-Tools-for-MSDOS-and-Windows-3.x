@@ -6,6 +6,12 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
+## DOS Studio 1.97 · Axiom 25 pad setup
+
+[Source / DOS197.ZIP](downloads/DOS197.ZIP) · [Pad chart and setup](fbstudio/v197/README.TXT) · [F7 screenshot](docs/pads197.png)
+
+Build in a fresh FB197 directory. Stop with **S**, press **F7**, then strike each pad to test the eight shared RD-6 / RD-8 instruments. If the order differs, press **L** and play the bottom row left to right followed by the top row. **Enter** applies the mapping, **W** saves it with the drum project. The Axiom preset stays unchanged. Default pad input and drum output are channel 10. Keep keyboard notes on another channel.
+
 ## DOS Studio 1.96 · RD-6 groove library
 
 [Source / DOS196.ZIP](downloads/DOS196.ZIP) · [Starter bank / GROOVES.R19](downloads/GROOVES.R19) · [Controls and tempo chart](fbstudio/v196/README.TXT)
