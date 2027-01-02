@@ -6,6 +6,14 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
+## DOS Studio 1.95 · Studio and RD-6 in one graphical preview
+
+[Download DOS195.ZIP](downloads/DOS195.ZIP) · [Build and controls](fbstudio/v195/README.TXT) · [Studio](docs/studio195.png) · [Drums](docs/drum195.png) · [Piano roll](docs/roll195.png) · [Filename prompt](docs/export195.png)
+
+Extract in a fresh folder and run `BUILD` then `STUDIO`. **F2 Studio** and **F3 RD-6** share MIDI and can play together. **F4** toggles drums and **S** stops both. On the drum page **W** saves a named R19 project and **E** exports one MIDI pass. Enter accepts an unused filename. **O** reopens projects. On the Studio page **L** opens MIDI files and **W** saves a separate take.
+
+Source only, built with Open Watcom 32-bit C and tested in DOSBox. Hardware verification pending. This preview uses manually configured receive channels. Keep 1.8 for automatic routing, score and FB-01 SysEx editing.
+
 ## DOS 1.9 preview · RD-6 graphical companion
 
 [Source only (DOS19SRC.ZIP)](downloads/DOS19SRC.ZIP) · [Setup and controls](fbstudio/v19/README.TXT) · [DOSBox screenshot](docs/DRUM19.png)
