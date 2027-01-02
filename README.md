@@ -6,6 +6,43 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
+## DOS Studio 1.96 · RD-6 groove library
+
+[Source / DOS196.ZIP](downloads/DOS196.ZIP) · [Starter bank / GROOVES.R19](downloads/GROOVES.R19) · [Controls and tempo chart](fbstudio/v196/README.TXT)
+
+**Studio 1.95** can open the starter bank without a rebuild. Save your current project first. Copy GROOVES.R19 to the Studio folder, press **F3**, **O**, then select the file. Choose 01–20. The bank has one shared tempo of 120 BPM.
+
+**Studio 1.96** adds a built-in library. Build in a fresh FB196 folder. Press **S**, **F6**, then **Space** to audition. Use arrows or mouse, **T** for suggested or project timing, **Enter** to copy to a free pattern and **Esc** to cancel. Timing changes affect the whole project. Studio never overwrites an occupied slot from the library.
+
+![RD-6 library in DOSBox](docs/library196.png)
+
+<details><summary>All 20 grooves and suggested settings</summary>
+
+| Pattern | Groove | BPM | Swing |
+|---|---|---|---|
+| 01 | Four-floor House | 124 | 50% |
+| 02 | Acid Techno | 132 | 50% |
+| 03 | Boom Bap | 90 | 56% |
+| 04 | Electro Breaks | 128 | 50% |
+| 05 | Post-punk | 148 | 50% |
+| 06 | Darkwave | 112 | 50% |
+| 07 | New Wave | 136 | 50% |
+| 08 | Synthpop | 118 | 50% |
+| 09 | Straight Rock | 116 | 50% |
+| 10 | Indie Shuffle | 122 | 65% |
+| 11 | Disco | 120 | 50% |
+| 12 | Funk Pocket | 103 | 55% |
+| 13 | Soul Backbeat | 94 | 58% |
+| 14 | Reggae One Drop | 76 | 53% |
+| 15 | Dub Space | 72 | 57% |
+| 16 | Latin Pop | 104 | 50% |
+| 17 | Half-time Trap | 142 | 50% |
+| 18 | Drum and Bass | 172 | 50% |
+| 19 | Industrial | 126 | 50% |
+| 20 | Tom Turnaround | 120 | 50% |
+
+</details>
+
 ## DOS Studio 1.95 · Studio and RD-6 in one graphical preview
 
 [Download DOS195.ZIP](downloads/DOS195.ZIP) · [Build and controls](fbstudio/v195/README.TXT) · [Studio](docs/studio195.png) · [Drums](docs/drum195.png) · [Piano roll](docs/roll195.png) · [Filename prompt](docs/export195.png)
