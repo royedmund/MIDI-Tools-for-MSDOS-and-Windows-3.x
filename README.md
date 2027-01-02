@@ -6,6 +6,12 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the previous WINST20.ZIP download. The cause remains unresolved. Leave that archive blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
+## DOS 1.9 preview · RD-6 graphical companion
+
+[Source only (DOS19SRC.ZIP)](downloads/DOS19SRC.ZIP) · [Setup and controls](fbstudio/v19/README.TXT) · [DOSBox screenshot](docs/DRUM19.png)
+
+Studio 1.8 remains the main DOS application. Use its D screen to loop drums while recording a take. Build DRUM19 separately with Open Watcom 32-bit C for a 1024×768 pattern grid, pad capture, programmable FM click, swing, song order and Type 0 MIDI export. DOSBox tested without external MIDI. Hardware testing is pending.
+
 ## MIDI Studio 2.0.1 for Windows 3.1x · Win16 preview
 
 **[Download WIN20SRC.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/WIN20SRC.ZIP)** · [Open Watcom source](winstudio/v20) · [Setup, controls and limits](winstudio/v20/README.TXT)
