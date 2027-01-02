@@ -14,13 +14,25 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 The piano roll and event list share a selection. Playback uses file channels. Live patch selection covers the SC-55, FB-01 and GAIA. Use DOS 1.7 for automatic TRIO routing and FB-01 voice editing. The file engine was tested separately. Physical MIDI output remains unconfirmed.
 
-## MIDI Studio 1.7 for MS-DOS · Current release
+## MIDI Studio 1.8 for MS-DOS · Current release
 
-**[Download DOS17SRC.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/DOS17SRC.ZIP)** · [NASM source](fbstudio/v17) · [Setup and shortcuts](fbstudio/v17/README.TXT) · [Print the keyboard overlay](fbstudio/v17/FKEYS.PDF)
+**[Download DOS18SRC.ZIP](https://raw.githubusercontent.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/main/downloads/DOS18SRC.ZIP)** · [NASM source](fbstudio/v18) · [Setup and shortcuts](fbstudio/v18/README.TXT) · [Print the 1.7 keyboard overlay](fbstudio/v17/FKEYS.PDF)
 
-MIDI Studio 1.7 is the main Studio build. Start here to play, record and edit MIDI with the Axiom 25, Yamaha FB-01, Roland SC-55 and optional GAIA SH-01. Future Studio development starts in [fbstudio/v17](fbstudio/v17).
+MIDI Studio 1.8 is the main Studio build. Start here to play, record and edit MIDI with the Axiom 25, Yamaha FB-01, Roland SC-55 and optional GAIA SH-01. Future Studio development starts in [fbstudio/v18](fbstudio/v18).
 
-Extract with folders enabled under `C:\FBPLAYER`. In a fresh `C:\FBPLAYER\FB17` directory, review the files and run `BUILD` with NASM on your PATH. After a successful build run `STUDIO`. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 448 KiB free conventional memory plus DOS overhead.
+Extract with folders enabled under `C:\FBPLAYER`. In a fresh `C:\FBPLAYER\FB18` directory, review the files and run `BUILD` with NASM on your PATH. After a successful build run `STUDIO`. Keep earlier installations in their own directories. This 16-bit real-mode build requires a 386 or later, VGA, a Sound Blaster DSP MIDI adapter and 452 KiB free conventional memory plus DOS overhead.
+
+### D · RD-6 drum editor and Sound Blaster FM metronome
+
+![Studio 1.8 drum grid running in DOSBox](docs/DRUM18.png)
+
+1. Start with the RD-6 alone on MIDI Out, receiving on 10 with its sequencer stopped. Listen to the RD-6 and the Sound Blaster audio outputs. Check **T** in the drum editor. Other modules listening on the same channel can double the notes.
+2. Press **D** from an idle main panel. **F** fills a blank page. Click to toggle hits, right-click for accents. Adjust **+/-** for tempo and **[ ]** for length. **Space** loops. **K** copies over the other page, **Y** switches pages, and **J** chains A and B.
+3. Select a row and press **1–8** to assign a pad. Match **I** to the Axiom pad channel. **L** learns the next pad strike. **R** in the editor records to the nearest step. Press **R** again to end capture. **W** saves a new BEATnn.RD6. Use comma and period to choose slots and **O** to open.
+4. **C** enables the OPL2 click. Adjust **G** for the accent cycle and **Q** for level. **Esc** leaves the loop running. **B** on the main screen toggles it and **S** stops everything. **B** inside the drum editor arms automatic start with the main transport.
+5. For click-only recording, turn Loop and Arm off and Click on. Return to the main panel and press **R**. The click and generated hits stay out of the MIDI take.
+
+Studio drives external notes at a fixed BPM, independent of the song tempo map. It leaves the RD-6 pattern memory untouched. See the [drum guide and note map](fbstudio/v18/README.TXT). The [previous DOS 1.7 sources](downloads/DOS17SRC.ZIP) remain available.
 
 ### Graphical piano roll at 1024 × 768
 
@@ -31,7 +43,7 @@ Stop playback and press **H** on the main panel or **G** in the event or score e
 - **Tab** selects the source. Other channels remain visible and locked. Gold marks the selected note.
 - Drag the note body to move it or its right tip to trim it. Right-click the grid to add a note. **U** undoes one edit.
 - **Space** plays or stops. **Z** changes the zoom. **PgUp/PgDn** turn pages. **W/S** scroll by octave. Return to the main panel before using **W** to save.
-- Ruler numbers count groups of four quarters. The display follows the imported tempo map. See the [controls and limits](fbstudio/v17/README.TXT).
+- Ruler numbers count groups of four quarters. The display follows the imported tempo map. See the [controls and limits](fbstudio/v18/README.TXT).
 
 The graphical screen uses a banked VESA 1024 × 768 × 8-bit mode. No DOS extender is needed to run Studio. If that mode is unavailable, **K** and **N** keep working in text mode. DOSBox and simulated BIOS tests passed. Testing on the physical video card and GM-6 is pending.
 
@@ -51,9 +63,9 @@ Stop and press **A**. Try **2**, then **Enter** to select Yamaha EPiano1 on chan
 
 These are custom controller assignments. **CC20** selects the module, **CC21** selects its bank and **Program Change** sends the patch while the A page is open. The PC keyboard and mouse work without controller programming.
 
-[STUDIO.INI](fbstudio/v17/STUDIO.INI) holds startup preferences. [SC55.INI](fbstudio/v17/SC55.INI), [FB01.INI](fbstudio/v17/FB01.INI) and [GAIA.INI](fbstudio/v17/GAIA.INI) hold fixed-width labels, live channels and optional SysEx. Initialisation is blank by default and requires **Y** on the A page. Follow the [file layout and bench guide](fbstudio/v17/README.TXT).
+[STUDIO.INI](fbstudio/v18/STUDIO.INI) holds startup preferences. [SC55.INI](fbstudio/v18/SC55.INI), [FB01.INI](fbstudio/v18/FB01.INI) and [GAIA.INI](fbstudio/v18/GAIA.INI) hold fixed-width labels, live channels and optional SysEx. Initialisation is blank by default and requires **Y** on the A page. Follow the [file layout and bench guide](fbstudio/v18/README.TXT).
 
-**Esc** at idle opens an [exit confirmation](docs/EXIT16.png). With pending changes, **Y** saves the listed items, **N** discards them and exits, and **Esc** returns. A failed save keeps Studio open. The second page of [FKEYS.PDF](fbstudio/v17/FKEYS.PDF) covers the Score editor.
+**Esc** at idle opens an [exit confirmation](docs/EXIT16.png). With pending changes, **Y** saves the listed items, **N** discards them and exits, and **Esc** returns. A failed save keeps Studio open. The second page of [FKEYS.PDF](fbstudio/v18/FKEYS.PDF) covers the Score editor.
 
 [1.5 source](fbstudio/v15)
 
@@ -74,7 +86,7 @@ Stop with **S** and press **N**. The red note, performance bar and time readout 
 | **Q** / **X** / **F** / **B** | Display grid / accidental spelling / hide other parts / white notes |
 | **A** / **H** | Preview on NOTE CH / audition with bank, program and selected CCs in FILE CH |
 
-**H** changes hardware state and releases sustain after preview. Navigation alone sends no patch changes. See the [editor guide](fbstudio/v17/README.TXT) for the exact chase rules.
+**H** changes hardware state and releases sustain after preview. Navigation alone sends no patch changes. See the [editor guide](fbstudio/v18/README.TXT) for the exact chase rules.
 
 This is a four-quarter staff guide with one part per MIDI source channel. Channel 10 uses drum numbers. Type 1 tracks sharing a channel appear together. The grid leaves performance timing alone. **W** writes a new Type 0 file with millisecond timing. It omits the original tempo map, track structure, SysEx and notation metadata. Keep the original MIDI file.
 
@@ -94,11 +106,11 @@ This is a four-quarter staff guide with one part per MIDI source channel. Channe
 
 Use the [Axiom panel](docs/AXIOM14.png) to enable channel 10 pads, playing along, optional remote transport or loop. The Axiom is the sole keyboard. Use **G** for Yamaha voice readback and **V** for parameter pages. The GAIA works as a sound module only. Turn off its GM Parts on the instrument.
 
-**Save synth edits before testing.** Routed playback changes temporary assignments. Stop sets the documented bench defaults. The program cannot recover previous front-panel edits. The [setup guide](fbstudio/v17/README.TXT) covers routing, the optional MIDI merger and file limits.
+**Save synth edits before testing.** Routed playback changes temporary assignments. Stop sets the documented bench defaults. The program cannot recover previous front-panel edits. The [setup guide](fbstudio/v18/README.TXT) covers routing, the optional MIDI merger and file limits.
 
 ### Rebuilding
 
-Use `BUILD.BAT` with DOS NASM on the bench. On a modern machine, run `python RELEASE.PY` from `fbstudio/v17` with NASM and Unicorn installed. It builds in a temporary folder, tests the binaries and produces the DOS archive. Sixteen simulated scenarios, timing and memory-boundary checks passed. DOS NASM produced matching binaries in DOSBox. Physical hardware checks are pending.
+Use `BUILD.BAT` with DOS NASM on the bench. On a modern machine, run `python RELEASE.PY` from `fbstudio/v18` with NASM and Unicorn installed. It builds in a temporary folder, tests the binaries and produces the DOS archive. Eighteen simulated scenarios, timing and memory-boundary checks passed. DOS NASM produced matching binaries in DOSBox. Physical hardware checks are pending.
 
 [1.3 review branch](https://github.com/royedmund/MIDI-Tools-for-MSDOS-and-Windows-3.x/tree/studio-1.3-review) · The 0.9 two-module release remains below for comparison.
 
@@ -148,7 +160,7 @@ The red playhead follows the song. Overlapping notes on one channel share a bar 
 
 **Stopping DUO** sets the Yamaha to EPiano1 with eight notes on channel 16 and turns Roland part 16 reception off. It leaves Roland parts 1–15 on their numbered channels. Studio cannot recover prior front-panel edits. Read the [setup and preset notes](fbstudio/v09/README.TXT) before using custom configurations.
 
-**F** cycles through DUO, FILE CH for original MIDI channels and NOTE CH for a single voice. Live playing and recording still use NOTE CH. Imports support SMF 0 and 1 with PPQN timing, up to 64 tracks, 65,534 bytes and 16,384 events. Allow 448 KiB of conventional memory. Live recording holds 4,096 events.
+**F** cycles through DUO, FILE CH for original MIDI channels and NOTE CH for a single voice. Live playing and recording still use NOTE CH. Imports support SMF 0 and 1 with PPQN timing, up to 64 tracks, 65,534 bytes and 16,384 events. Allow 452 KiB of conventional memory. Live recording holds 4,096 events.
 
 The DOSBox screen and emulated MIDI output have been checked. Physical two-module testing remains open.
 
@@ -228,7 +240,7 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 - **Yamaha FB-01** — The [owner’s manual](https://www.opl3.com/wp-content/uploads/2018/11/FB01E.pdf) lists the factory voices on printed page 7 and describes MIDI messages and data layouts on pages 46–57. See also the [service manual](https://www.opl3.com/wp-content/uploads/2018/11/FB-01_SERVICE_MANUAL.pdf) and [Llama Music’s FB-01 resources](https://llamamusic.com/fb01/index.html).
 - **Roland Sound Canvas SC-55** — The [owner’s manual and MIDI implementation](https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf#page=74) are useful alongside the [two-module routing and SysEx notes](docs/PAIR.TXT).
 - **M-Audio Axiom** — The [Axiom user guide](https://c3.zzounds.com/media/060801_Axiom_UG_EN01-20606b7f16e96880597bb2c1076ad0a1.pdf) covers controller assignments. The [Bitwig Axiom 25 script](https://github.com/phaethon/bitwig-axiom/blob/5fe28ba34b214394235b98a35ca868b3cb1cca31/axiom25.control.js) helped explain relative encoder values around 64.
-- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v17/SB.INC).
+- **Creative Sound Blaster** — The [Sound Blaster programming manual](https://www.scs.stanford.edu/05au-cs240c/lab/hardware/SoundBlaster.pdf) documents the DSP ports and commands used by [Studio’s MIDI driver](fbstudio/v18/SB.INC).
 - **Windows 3.1x** — The [Windows 3.1 SDK archive at PCjs](https://www.pcjs.org/software/pcx86/sdk/windows/3.10/) and [Eric’s Windows 3.x resources](https://ericexperiment.com/windows3x) provide background for the Windows edition of FB Keys.
 
 ### Projects and examples that informed the design
@@ -247,10 +259,13 @@ Thanks to the authors, maintainers and archivists who made these tools, manuals 
 
 ### Additional references for 1.4
 
-[Roland SH-01 MIDI Implementation](https://static.roland.com/assets/media/pdf/SH-01_MI.pdf) · [Roland GM Parts instructions](https://support.roland.com/hc/en-us/articles/201973589-GAIA-SH-01-How-to-Turn-Off-the-GM-Parts) · [Build and test tools](fbstudio/v17/README.TXT)
+[Roland SH-01 MIDI Implementation](https://static.roland.com/assets/media/pdf/SH-01_MI.pdf) · [Roland GM Parts instructions](https://support.roland.com/hc/en-us/articles/201973589-GAIA-SH-01-How-to-Turn-Off-the-GM-Parts) · [Build and test tools](fbstudio/v18/README.TXT)
 
 MUSE FBST10 contributed TRIO routing to the 0.9 engine. Google AI Studio 1.2 informed the controller layout, event editor and overdub workflow. The 1.4 baseline adds optional DUO routing, an always-visible status strip and one-step undo.
 
 Score editor design references supplied by Roy include [Sound On Sound](https://www.soundonsound.com/techniques/midi-score-editors), [Ableton Live](https://www.ableton.com/en/live-manual/12/editing-midi/) and [Mixcraft](https://acoustica.com/mixcraft-10-manual/midi-editors-score-editor).
 
 The graphical roll uses the [VESA VBE Core Standard](https://www.ecsdump.net/wp-content/uploads/2020/12/vbe20.pdf) and a piano-roll design reference supplied by Roy.
+
+
+RD-6 references · [Behringer RD-6 and Quick Start Guide](https://www.behringer.com/en/products/0704-AAI) · [Sweetwater setup guide](https://www.sweetwater.com/sweetcare/articles/behringer-rd-6-setup-guide/)
