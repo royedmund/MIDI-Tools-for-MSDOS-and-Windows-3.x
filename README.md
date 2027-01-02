@@ -6,11 +6,11 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the WINST20.ZIP and DOS197.ZIP downloads. The cause remains unresolved. Leave both archives blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
-## DOS Studio 1.98 · SC-55 and RD-6
+## DOS Studio 1.99 · Graphical Studio for SC-55 and RD-6
 
-[Source ZIP](downloads/DOS198.ZIP) · [Read the C source](fbstudio/v198/STUDIO.C) · [Setup and controls](fbstudio/v198/README.TXT) · [SHA-256 manifest](fbstudio/v198/MANIFEST.TXT)
+[Source ZIP](downloads/DOS199.ZIP) · [Read the C source](fbstudio/v199/STUDIO.C) · [Setup and controls](fbstudio/v199/README.TXT) · [SHA-256 manifest](fbstudio/v199/MANIFEST.TXT)
 
-Build in a fresh FB198 folder with Open Watcom 32-bit DOS. Run `BUILD` then `STUDIO`. The ZIP contains C source, headers, BUILD.BAT and text only.
+Build in a fresh FB199 folder with Open Watcom 32-bit DOS. Run `BUILD` then `STUDIO.EXE`. The ZIP contains C source, headers, BUILD.BAT and text only.
 
 Connect Axiom 25 OUT → Sound Blaster IN, then Sound Blaster OUT → SC-55 IN and SC-55 THRU → RD-6 IN. Set keys to CH1, pads and RD-6 to CH10. **F7** tests and learns pads. **F2** records keys and mapped pads together. **F3** edits patterns. **F4** toggles the drum loop.
 
@@ -18,9 +18,15 @@ Connect Axiom 25 OUT → Sound Blaster IN, then Sound Blaster OUT → SC-55 IN a
 
 The main DOS build leaves GAIA integration for later and keeps FB-01 allocation outside Studio. Older versions remain archived below.
 
-![DOSBox playback with split requested](docs/studio198.png)
+The build creates the main graphical `STUDIO.EXE` and an identical `PREVIEW.EXE` for existing shortcuts. Use the full extension if an older STUDIO.COM is present. **V** switches between the 16 tracks and piano roll. Both use the RD-6 colour scheme with an elapsed-time ruler and moving playhead. **F6** and **F7** open grooves and pads while stopped. The routing and exit prompts accept keyboard and mouse input.
+
+![Studio tracks during DOSBox playback](docs/studio199.png)
+
+[View piano roll](docs/roll199.png) · [View RD-6 editor](docs/drums199.png)
 
 ## Earlier builds
+
+[1.98 source](fbstudio/v198/README.TXT) · [1.98 playback](docs/studio198.png)
 
 [1.97 pad setup](fbstudio/v197/README.TXT) · [F7 screenshot](docs/pads197.png)
 
@@ -65,7 +71,7 @@ The main DOS build leaves GAIA integration for later and keeps FB-01 allocation 
 
 [Download DOS195.ZIP](downloads/DOS195.ZIP) · [Build and controls](fbstudio/v195/README.TXT) · [Studio](docs/studio195.png) · [Drums](docs/drum195.png) · [Piano roll](docs/roll195.png) · [Filename prompt](docs/export195.png)
 
-Extract in a fresh folder and run `BUILD` then `STUDIO`. **F2 Studio** and **F3 RD-6** share MIDI and can play together. **F4** toggles drums and **S** stops both. On the drum page **W** saves a named R19 project and **E** exports one MIDI pass. Enter accepts an unused filename. **O** reopens projects. On the Studio page **L** opens MIDI files and **W** saves a separate take.
+Extract in a fresh folder and run `BUILD` then `STUDIO.EXE`. **F2 Studio** and **F3 RD-6** share MIDI and can play together. **F4** toggles drums and **S** stops both. On the drum page **W** saves a named R19 project and **E** exports one MIDI pass. Enter accepts an unused filename. **O** reopens projects. On the Studio page **L** opens MIDI files and **W** saves a separate take.
 
 Source only, built with Open Watcom 32-bit C and tested in DOSBox. Hardware verification pending. F5 offers optional SC-55 Part 10 isolation for standard routing. Other receivers require manual configuration. Keep 1.8 for automatic routing, score and FB-01 SysEx editing.
 
