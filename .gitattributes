@@ -1,10 +1,7 @@
-*.ASC text eol=crlf
-*.TXT text eol=crlf
-*.MID binary
-*.SYX binary
-*.ZIP binary
-*.WRK binary
-*.INI binary
-*.COM binary
+*.C text eol=crlf
 *.BAT text eol=crlf
-*.BIN binary
+*.TXT text eol=crlf
+*.INC text eol=crlf
+*.INI text eol=crlf
+*.md text eol=lf
+*.ZIP binary

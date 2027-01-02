@@ -1,6 +1,0 @@
-system windows
-option version=3.10
-option map=WINSTUD.MAP
-name PREVIEW.EXE
-file WINSTUD.OBJ,PORTS.OBJ,SONG.OBJ
-library mmsystem,commdlg
