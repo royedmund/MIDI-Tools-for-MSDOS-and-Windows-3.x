@@ -1,6 +1,7 @@
 /* Shared performance engine. Views only affect the command dispatcher.
    Keep the original take immutable during playback and capture layers. */
 #include "SONG.C"
+#include "SC55.H"
 static Song take,work,undoTake;
 static int naming,drums,roll,focus,playing,capture,changed,undoOK,cursor,browse;
 static int selected=-1, pitch=60,vel=90,length=250,scale=10;
@@ -60,7 +61,7 @@ static void transport(int record){
 static void inputEvent(int s,int a,int b){
  int c=s&15,m=s&240,out=focus;
  Event e;
- if(confirm||browse||naming)return;
+ if(confirm||browse||naming||routeAsk)return;
  if(c==k.input-1){if(m==144&&b)pad(a,b);return;}
  if(m==128||(m==144&&!b)){
   if(!owner[c][a])return;

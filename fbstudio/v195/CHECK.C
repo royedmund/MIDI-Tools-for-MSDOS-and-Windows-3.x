@@ -46,6 +46,10 @@ int main(void){
  assert(!readSong("TAKE001.MID",&work)&&work.n==2&&work.e[1].at==125);
  command(' ',1);tickTake();assert(playing);tm+=126;tickTake();assert(!playing);
  command(338,1);assert(take.n==4);command('U',1);assert(take.n==2);
+ sent=0;command(319,1);assert(routeAsk&&!sent);command('Y',1);
+ assert(sent==11&&reserved10&&wire[8]==16&&wire[9]==30);
+ command(317,1);command(316,1);assert(reserved10);
+ command(319,1);command('Y',1);assert(!reserved10&&wire[19]==9&&wire[20]==37);
  puts("OK");
  return 0;
 }

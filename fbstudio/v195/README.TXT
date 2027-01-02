@@ -110,6 +110,21 @@ G chooses pattern and Q sets repeats. Right-click to reduce values.
 T tests a voice. Drum arm R restarts pattern capture. No MIDI clock,
 transport or pattern RAM writes to the RD-6. O now opens the browser.
 
+Optional F5 SC-55 routing
+-------------------------
+Start with standard SC-55 Part 10 receiving channel 10, device 17.
+Keep other GS units on different IDs. Stop both transports and press
+F5 then Y to send Part 10 Rx OFF. This remains across F2/F3, including
+when playing a MIDI file. F5 then Y again or normal exit sends Part 10
+back to channel 10. This assumes the standard mapping. It cannot read
+or restore a custom mapping. The button reflects a send, not an ACK.
+A crash or MIDI cable failure can leave Part 10 off. Restore manually.
+This does not mute any additional parts reassigned to channel 10.
+Set RD-6 receive to 10 at the panel. Keep all active FB-01 instruments
+off channel 10. For GAIA SH-01 firmware 1.04 or newer, leave VA on 15
+and turn GM Parts off in System settings if using only the VA engine.
+No messages are sent to reconfigure those three devices.
+
 Source notes
 ------------
 STUDIO.C owns video and input. TAKE.H handles live keys and recording.
@@ -129,3 +144,5 @@ Design references suggested for pattern and velocity editing
 https://github.com/hydrogen-music/hydrogen
 https://github.com/revisto/drum-machine
 https://googlechromelabs.github.io/web-audio-samples/demos/shiny-drum-machine/
+https://cdn.roland.com/assets/media/pdf/SC-55_OM.pdf
+https://support.roland.com/hc/en-us/articles/201973589

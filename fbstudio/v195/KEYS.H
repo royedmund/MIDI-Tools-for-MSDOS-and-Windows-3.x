@@ -72,6 +72,7 @@ static void studioKey(int a,int d){
 static void command(int a,int d){
  refresh=1;
  if(naming){nameKey(a);return;}
+ if(routeAsk){routeKey(a);return;}
  if(confirm){
   confirm=0;
   if(a=='Y'){
@@ -85,8 +86,14 @@ static void command(int a,int d){
  if(a==27){allStop();confirm=1;return;}
  if(a=='S'){allStop();return;}
  if(a==316||a==317){learn=0;drums=a==317;say(drums?"RD-6   /   F2 returns to Studio":"Studio   /   F3 opens drums");return;}
+ if(a==319){
+  if(running||playing){say("S stops both transports before routing");return;}
+  if(!reserved10&&k.channel!=10){say("Set RD-6 out to 10 first");return;}
+  finishTake();routeAsk=1;return;
+ }
  if(a==318){if(running)stop();else start(0);return;}
  if(drums){
+  if(reserved10&&(a=='H'||a=='O')){say("F5 restores SC-55 before changing drum output or opening a project");return;}
   if((a=='I'||a=='H')&&!playing)finishTake();
   if(playing&&(a=='W'||a=='E'||a=='O'||a=='I'||a=='H')){say("Stop take first");return;}
   if(a=='W'||a=='E'||a=='O'){

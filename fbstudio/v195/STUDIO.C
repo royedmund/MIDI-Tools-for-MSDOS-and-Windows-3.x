@@ -175,7 +175,8 @@ static void draw(void){
  box(0,0,1024,42,0);
  text(16,13,5,"STUDIO 1.95");
  button(125,5,96,316,!drums,"F2 Studio");button(225,5,96,317,drums,"F3 RD-6");
- text(635,13,online?6:8,online?"SB %03Xh  MIDI READY":"MIDI OFFLINE",base);
+ button(553,5,139,319,reserved10,reserved10?"F5 Restore 10":"F5 SC-55 Ch10");
+ text(701,13,online?6:8,online?"SB %03Xh  MIDI READY":"MIDI OFFLINE",base);
  if(!drums||browse){mixer();goto footer;}
  text(336,13,4,"PAT %02d %s %s   %s",slot+1,dirty?"*":" ",song?"SONG":"PATTERN",capture?"MIDI REC":playing?"MIDI PLAY":"");
  text(875,13,4,"%s",project);
@@ -243,6 +244,13 @@ static void draw(void){
 footer:
  box(0,736,1024,32,0);
  text(16,744,confirm?9:5,"%s",confirm?((dirty||changed)?"Save before exit?   Y save   N discard   Esc cancel":"Exit Studio?   Y yes   N stay"):status);
+ if(routeAsk){
+  box(90,260,844,210,0);box(90,260,844,5,9);
+  text(120,288,9,"SC-55   /   DEVICE 17   /   PART 10");
+  text(120,329,4,reserved10?"Send receive channel 10 to Part 10?":"Disable Part 10 until F5 or exit? Exit sends channel 10.");
+  text(120,365,4,"Only for standard routing. Other GS units sharing ID 17 may respond too.");
+  text(120,416,5,"Y Send     Esc Cancel     No hardware readback");
+ }
  if(naming){
   box(135,245,754,272,0);box(135,245,754,4,5);
   text(165,275,5,"%s",naming==1?"SAVE RD-6 PROJECT":naming==2?"EXPORT MIDI   /   ONE PASS":"SAVE STUDIO TAKE");
@@ -266,12 +274,12 @@ static void mousePoll(void){
  if(mx!=r.w.cx||my!=r.w.dx)refresh=1;
  mx=limit(r.w.cx,8,1015);my=limit(r.w.dx,8,759);
  press=r.w.bx&~buttons;buttons=r.w.bx;
- if(!press||confirm)return;
+ if(!press||confirm||routeAsk)return;
  if(naming){if(inside(165,452,140,32))command(13,1);else if(inside(315,452,140,32))command(27,1);return;}
  if(press&4){command('S',1);return;}
  d=press&2?-1:1;
  draw();
- if(browse||picked==316||picked==317){if(picked)command(picked,d);return;}
+ if(browse||picked==316||picked==317||picked==319){if(picked)command(picked,d);return;}
  if(!drums){
   if(picked==800){focus=take.e[arg].s&15;selectNote(arg);refresh=1;}
   else if(picked==801){selected=-1;pitch=bottomKey+23-(my-174)/18;mark=leftTime+(mx-208)*scale;command(338,1);}
@@ -310,9 +318,10 @@ int main(void){
   }
   if(refresh&&now()-frame>=25){refresh=0;frame=now();draw();}
  }
- allStop();if(dspReady)reset();pit(0x36);
+ allStop();if(reserved10)scPart10(0);if(dspReady)reset();pit(0x36);
  if(mouse){memset(&r,0,sizeof r);int386(51,&r,&r);}
  bios(3,0,0,0);if(failed)puts("Video bank error.");
+ if(reserved10)puts("Check SC-55 Part 10. Restore to channel 10 manually.");
  return failed;
 }
 #endif
