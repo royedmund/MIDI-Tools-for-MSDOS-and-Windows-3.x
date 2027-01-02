@@ -14,6 +14,16 @@ BLASTER setting for your SB 2.0. Leave your DOS mouse driver loaded.
 Uses DSP UART 34h, FM port 388h and PIT 0. Run under plain DOS without
 other sound or timer software. The editor also opens without MIDI.
 
+Linker troubleshooting
+----------------------
+If the old build reports undefined symbols like fputc_ and int386_,
+replace BUILD.BAT and run BUILD again. This revision explicitly selects
+the flat register model and the 32-bit DOS runtime library. Check with
+  DIR %WATCOM%\LIB386\DOS\CLIB3R.LIB
+If absent, check that WATCOM names the DOS toolkit root. If correct,
+add the 32-bit DOS target libraries using Open Watcom setup. Keep
+DOS4GW.EXE on PATH to run the program after a successful link.
+
 Bench setup
 -----------
 Power down before patching. Connect Axiom DIN OUT to SB MIDI IN and SB
