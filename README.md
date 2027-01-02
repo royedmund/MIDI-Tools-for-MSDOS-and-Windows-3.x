@@ -6,6 +6,14 @@ Build locally in fresh folders. [Release checksums](downloads/SHA256SUMS.txt) ·
 
 **Security notice** — Defender blocked the WINST20.ZIP and DOS197.ZIP downloads. The cause remains unresolved. Leave both archives blocked. The current Studio packages contain source, build instructions and data files. No compiled programs are bundled. Earlier commits and legacy packages may contain executables.
 
+## DOS Studio 1.99a · Percussion routing test
+
+[Source ZIP](downloads/DOS199A.ZIP) · [Routing instructions](fbstudio/v199a/README.TXT) · [F5 screen](docs/route199a.png)
+
+Build in a fresh FB199A folder with `BUILD`, then run `STUDIO.EXE`. **Both** means unfiltered channel 10. For a GM comparison, load the file with **F2, L**, stop both transports with **S**, then press **F5, G** and **Space**. Keep the RD-6 pattern loop stopped.
+
+On a stock SC-55 (device 17, SysEx receive enabled), G borrows an unused channel for Part 10 and disables that channel's melodic part. This keeps file drums away from the RD-6 while leaving live pads and patterns on channel 10. The MIDI file retains its original channels. If every channel is used, G declines the change. **S, F5, Y** sends stock assignments before you switch files. Custom hardware settings cannot be recovered automatically. Physical confirmation pending.
+
 ## DOS Studio 1.99 · Graphical Studio for SC-55 and RD-6
 
 [Source ZIP](downloads/DOS199.ZIP) · [Read the C source](fbstudio/v199/STUDIO.C) · [Setup and controls](fbstudio/v199/README.TXT) · [SHA-256 manifest](fbstudio/v199/MANIFEST.TXT)
