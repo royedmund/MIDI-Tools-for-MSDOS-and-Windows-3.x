@@ -76,4 +76,5 @@ gcc -x c "$root/tests/CHECK.C" -o check && ./check
 - [Open Watcom](https://github.com/open-watcom/open-watcom-v2) for the 32-bit DOS build
 - [DOSBox](https://www.dosbox.com/) for interface checks
 - [Roland GAIA SH-01 support](https://www.roland.com/global/support/by_product/gaia_sh-01/) for manuals and MIDI implementation
-- GAIA editor design references from [grauw](https://github.com/grauw/gaia-tool), [rarecoil](https://github.com/rarecoil/gaia-tool) and [GAIAXXL](https://github.com/sunskiefer/GAIAXXL)
+- [GAIA Tool project page](https://www.grauw.nl/projects/gaia-tool/) and [source code](https://github.com/grauw/gaia-tool) for arpeggio editing, patch libraries and real-time synchronisation
+- Other GAIA editor references include [rarecoil](https://github.com/rarecoil/gaia-tool) and [GAIAXXL](https://github.com/sunskiefer/GAIAXXL)
