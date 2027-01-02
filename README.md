@@ -25,6 +25,8 @@ Choose tone **1**, **2** or **3**, then **A** for amplifier or **F** for filter.
 
 ### F10 · Arpeggiator
 
+[Browse all 64 GAIA SH-01 arpeggios by bank and number](reference/ARPEGGIOS.md) for rhythms, note sequences and performance notes.
+
 ![SH-01 pattern and performance controls](arpeggio.png)
 
 Set grid, duration, motif, octave range, accent, velocity and end step. **Tab** switches to the 16-lane, 32-step grid. Use arrows, **Space** to toggle and **+/−** to adjust. The left column selects the original note. The grid displays raw hardware values. Use the GAIA tempo control and play a chord with Local on.
